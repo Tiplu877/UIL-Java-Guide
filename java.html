@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UIL Java CS — Topic Guide 2025–2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #14161c;
+    --panel: #1b1e27;
+    --panel-2: #20232e;
+    --code-bg: #0f1117;
+    --border: #2a2e3b;
+    --text: #e9e6df;
+    --muted: #8b90a0;
+    --amber: #f8a933;
+    --amber-dim: #7a5a24;
+    --mint: #5fd0a8;
+    --red: #ff6b6b;
+    --blue: #6ea8fe;
+    --sidebar-w: 300px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.65;
+  }
+  ::selection{background:var(--amber-dim); color:#fff;}
+
+  /* Top progress bar */
+  #progress{
+    position:fixed; top:0; left:0; height:3px; width:0%;
+    background:linear-gradient(90deg,var(--amber),var(--mint));
+    z-index:1000; transition:width .1s linear;
+  }
+
+  a{color:var(--mint); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif; font-weight:600; letter-spacing:-0.01em; margin:0 0 .5em 0;}
+  code, pre, .mono{font-family:'JetBrains Mono',monospace;}
+
+  /* Layout */
+  .app{display:flex; min-height:100vh;}
+
+  /* Sidebar */
+  #sidebar{
+    width:var(--sidebar-w); flex-shrink:0;
+    background:var(--panel);
+    border-right:1px solid var(--border);
+    height:100vh; position:sticky; top:0;
+    overflow-y:auto;
+    padding:0 0 40px 0;
+  }
+  .brand{
+    padding:22px 20px 16px 20px;
+    border-bottom:1px solid var(--border);
+    position:sticky; top:0; background:var(--panel); z-index:5;
+  }
+  .brand .cup{font-size:22px;}
+  .brand h1{font-size:16px; color:var(--text); line-height:1.3;}
+  .brand .sub{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--amber); margin-top:4px;}
+  .brand .ver{font-size:11px; color:var(--muted); margin-top:2px;}
+
+  #search{
+    margin:14px 16px; padding:8px 10px;
+    background:var(--code-bg); border:1px solid var(--border); border-radius:6px;
+    color:var(--text); font-family:'JetBrains Mono',monospace; font-size:12.5px;
+    width:calc(100% - 32px);
+  }
+  #search:focus{outline:none; border-color:var(--amber);}
+  #search::placeholder{color:var(--muted);}
+
+  nav .group{margin-top:6px;}
+  nav .group-title{
+    font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase;
+    letter-spacing:.08em; color:var(--muted); padding:14px 20px 6px 20px;
+  }
+  nav a.item{
+    display:flex; gap:8px; align-items:baseline;
+    padding:6px 20px 6px 24px; font-size:13px; color:#c7c9d3;
+    border-left:2px solid transparent;
+  }
+  nav a.item .n{color:var(--muted); font-family:'JetBrains Mono',monospace; font-size:11px; width:22px; flex-shrink:0;}
+  nav a.item:hover{background:var(--panel-2); text-decoration:none; color:var(--text);}
+  nav a.item.active{border-left-color:var(--amber); background:var(--panel-2); color:var(--amber);}
+
+  /* Main content */
+  main{flex:1; min-width:0; padding:0;}
+  .hero{
+    padding:64px 56px 48px 56px;
+    border-bottom:1px solid var(--border);
+    background:
+      radial-gradient(600px 300px at 85% -10%, rgba(248,169,51,.10), transparent 60%),
+      radial-gradient(500px 260px at 10% 0%, rgba(95,208,168,.08), transparent 60%);
+  }
+  .hero .kicker{font-family:'JetBrains Mono',monospace; color:var(--mint); font-size:13px; letter-spacing:.06em;}
+  .hero h1{font-size:44px; margin-top:10px; max-width:820px;}
+  .hero p{color:var(--muted); max-width:640px; font-size:15.5px;}
+  .hero .stats{display:flex; gap:28px; margin-top:28px; flex-wrap:wrap;}
+  .hero .stat b{display:block; font-family:'Space Grotesk',sans-serif; font-size:26px; color:var(--amber);}
+  .hero .stat span{font-size:12px; color:var(--muted); font-family:'JetBrains Mono',monospace;}
+
+  .content{padding:8px 56px 100px 56px; max-width:920px;}
+
+  section.topic{
+    padding:40px 0; border-bottom:1px solid var(--border);
+    scroll-margin-top:20px;
+  }
+  section.topic:last-child{border-bottom:none;}
+
+  .filebar{
+    display:flex; align-items:center; gap:10px;
+    font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted);
+    margin-bottom:14px;
+  }
+  .filebar .dots{display:flex; gap:5px;}
+  .filebar .dot{width:8px; height:8px; border-radius:50%;}
+  .filebar .dot:nth-child(1){background:#ff6b6b;}
+  .filebar .dot:nth-child(2){background:#f8a933;}
+  .filebar .dot:nth-child(3){background:#5fd0a8;}
+  .filebar .path{color:var(--muted);}
+  .filebar .path b{color:var(--amber); font-weight:500;}
+
+  .topic h2{font-size:26px; color:var(--text);}
+  .topic h2 .idx{color:var(--amber); font-family:'JetBrains Mono',monospace; font-size:16px; margin-right:10px;}
+  .topic .lede{color:#c7c9d3; font-size:15.5px; max-width:760px;}
+
+  .topic h3{font-size:15px; color:var(--mint); margin-top:26px; font-family:'JetBrains Mono',monospace; letter-spacing:.02em; text-transform:uppercase;}
+
+  ul.points{margin:10px 0; padding-left:20px;}
+  ul.points li{margin:6px 0; color:#d6d8e0; font-size:14.5px;}
+  ul.points li b{color:var(--text);}
+  ul.points code{color:var(--amber); font-size:13px;}
+
+  .callout{
+    background:var(--panel-2); border:1px solid var(--border); border-left:3px solid var(--mint);
+    border-radius:6px; padding:12px 16px; margin:16px 0; font-size:14px; color:#c7c9d3;
+  }
+  .callout.warn{border-left-color:var(--red);}
+  .callout b{color:var(--text);}
+
+  pre.code{
+    background:var(--code-bg); border:1px solid var(--border); border-radius:8px;
+    padding:16px 18px; overflow-x:auto; margin:14px 0; font-size:13px; line-height:1.6;
+    position:relative;
+  }
+  pre.code .tag{
+    position:absolute; top:8px; right:12px; font-size:10px; color:var(--muted);
+    font-family:'JetBrains Mono',monospace; letter-spacing:.05em;
+  }
+  pre.code code{white-space:pre;}
+  .kw{color:#c586c0;} .tp{color:#4ec9b0;} .str{color:#ce9178;} .cm{color:#6a9955;} .nm{color:#b5cea8;} .fn{color:#dcdcaa;} .op{color:#d4d4d4;}
+
+  table.tt{border-collapse:collapse; margin:14px 0; font-family:'JetBrains Mono',monospace; font-size:13px;}
+  table.tt th, table.tt td{border:1px solid var(--border); padding:6px 12px; text-align:center;}
+  table.tt th{background:var(--panel-2); color:var(--mint);}
+  table.tt td{color:#d6d8e0;}
+
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media (max-width:800px){.grid2{grid-template-columns:1fr;}}
+
+  footer{padding:40px 56px; color:var(--muted); font-size:13px; border-top:1px solid var(--border); font-family:'JetBrains Mono',monospace;}
+
+  /* mobile */
+  #menuBtn{display:none;}
+  @media (max-width:900px){
+    .app{flex-direction:column;}
+    #sidebar{
+      width:100%; height:auto; position:sticky; top:0; max-height:56px; overflow:hidden;
+      transition:max-height .25s ease; z-index:50;
+    }
+    #sidebar.open{max-height:80vh; overflow-y:auto;}
+    #menuBtn{
+      display:block; position:absolute; right:16px; top:14px; background:var(--panel-2);
+      border:1px solid var(--border); color:var(--amber); font-family:'JetBrains Mono',monospace;
+      padding:6px 10px; border-radius:6px; font-size:12px; cursor:pointer;
+    }
+    .hero, .content, footer{padding-left:24px; padding-right:24px;}
+    .hero h1{font-size:30px;}
+    .grid2{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="app">
+
+  <aside id="sidebar">
+    <div class="brand">
+      <button id="menuBtn">☰ menu</button>
+      <h1><span class="cup">☕</span> UIL Java CS</h1>
+      <div class="sub">// topic_list.compile(2025-2026)</div>
+      <div class="ver">Java SE 25 · Written + Programming</div>
+    </div>
+    <input id="search" type="text" placeholder="filter topics... (e.g. 'graph')">
+    <nav id="nav">
+      <div class="group">
+        <div class="group-title">Foundations</div>
+        <a class="item" href="#primitives"><span class="n">01</span>Primitive Types &amp; Casting</a>
+        <a class="item" href="#arithmetic"><span class="n">02</span>Arithmetic &amp; Concatenation</a>
+        <a class="item" href="#assignment"><span class="n">03</span>Assignment Operators</a>
+        <a class="item" href="#increment"><span class="n">04</span>Increment / Decrement</a>
+        <a class="item" href="#boolean-ops"><span class="n">05</span>Boolean Expressions</a>
+        <a class="item" href="#bitwise"><span class="n">06</span>Bitwise Operators</a>
+        <a class="item" href="#branching"><span class="n">07</span>Branching</a>
+        <a class="item" href="#looping"><span class="n">08</span>Looping</a>
+        <a class="item" href="#output"><span class="n">09</span>Output Formatting</a>
+        <a class="item" href="#parsing"><span class="n">10</span>Parsing</a>
+      </div>
+      <div class="group">
+        <div class="group-title">Object-Oriented Java</div>
+        <a class="item" href="#classes"><span class="n">11</span>User-Defined Classes</a>
+        <a class="item" href="#oop"><span class="n">12</span>OOP Principles</a>
+        <a class="item" href="#casting"><span class="n">13</span>Supertype Conversion</a>
+        <a class="item" href="#refcompare"><span class="n">14</span>Reference Comparison</a>
+        <a class="item" href="#enums"><span class="n">15</span>Enumerated Types</a>
+      </div>
+      <div class="group">
+        <div class="group-title">Collections &amp; Library</div>
+        <a class="item" href="#arrays"><span class="n">16</span>Arrays</a>
+        <a class="item" href="#collections"><span class="n">17</span>Generic Collections</a>
+        <a class="item" href="#regex"><span class="n">18</span>Regex: Pattern &amp; Matcher</a>
+        <a class="item" href="#sortmethods"><span class="n">19</span>Arrays.sort / Collections.sort</a>
+        <a class="item" href="#stdlib"><span class="n">20</span>Java Standard Library</a>
+        <a class="item" href="#lambdas"><span class="n">21</span>Lambdas &amp; Functional Interfaces</a>
+      </div>
+      <div class="group">
+        <div class="group-title">Data Structures &amp; Algorithms</div>
+        <a class="item" href="#datastructures"><span class="n">22</span>Data Structures</a>
+        <a class="item" href="#sortsearch"><span class="n">23</span>Sorts &amp; Searches</a>
+        <a class="item" href="#recursion"><span class="n">24</span>Recursion &amp; DP</a>
+        <a class="item" href="#greedy"><span class="n">25</span>Greedy Algorithms</a>
+        <a class="item" href="#graphs"><span class="n">26</span>Graph Algorithms</a>
+        <a class="item" href="#compgeo"><span class="n">27</span>Computational Geometry</a>
+        <a class="item" href="#probabilistic"><span class="n">28</span>Probabilistic Algorithms</a>
+        <a class="item" href="#bigo"><span class="n">29</span>Algorithm Analysis / Big-O</a>
+      </div>
+      <div class="group">
+        <div class="group-title">Low-Level &amp; Theory</div>
+        <a class="item" href="#baseconv"><span class="n">30</span>Base Conversions</a>
+        <a class="item" href="#twoscomp"><span class="n">31</span>Two's Complement</a>
+        <a class="item" href="#boolsimplify"><span class="n">32</span>Boolean Simplification</a>
+        <a class="item" href="#polish"><span class="n">33</span>Polish Notation</a>
+        <a class="item" href="#fsm"><span class="n">34</span>Finite State Machines</a>
+        <a class="item" href="#grammars"><span class="n">35</span>Languages &amp; Grammars</a>
+      </div>
+      <div class="group">
+        <div class="group-title">Software Design</div>
+        <a class="item" href="#patterns"><span class="n">36</span>Design Patterns</a>
+        <a class="item" href="#threading"><span class="n">37</span>Multithreading Basics</a>
+        <a class="item" href="#functional"><span class="n">38</span>Functional Programming</a>
+        <a class="item" href="#logic"><span class="n">39</span>Digital Electronics / Logic Gates</a>
+      </div>
+      <div class="group">
+        <div class="group-title">Contest Format</div>
+        <a class="item" href="#format"><span class="n">40</span>Written Test Structure</a>
+      </div>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <div class="kicker">// build target: UIL_CS_CONTEST.jar</div>
+      <h1>The full Java topic list, compiled into one guide.</h1>
+      <p>Every line item from the official 2025–2026 UIL Computer Science topic list, expanded with plain-English explanations, the rules the contest actually tests, and runnable Java examples you can trace by hand — the way you will need to on the written test.</p>
+      <div class="stats">
+        <div class="stat"><b>40</b><span>TOPICS COVERED</span></div>
+        <div class="stat"><b>SE 25</b><span>JAVA VERSION</span></div>
+        <div class="stat"><b>2025–26</b><span>CONTEST YEAR</span></div>
+      </div>
+    </div>
+
+    <div class="content">
+<section class="topic" id="primitives">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">Foundations / <b>Primitives.java</b></span></div>
+  <h2><span class="idx">01</span>Primitive Types &amp; Casting</h2>
+  <p class="lede">Java has exactly <b>8 primitive types</b> — everything else (String, ArrayList, your own classes) is a reference type. The written test loves to ask about sizes, ranges, and what happens when you convert between them.</p>
+
+  <h3>The 8 primitives</h3>
+  <table class="tt">
+    <tr><th>Type</th><th>Size</th><th>Range / Notes</th><th>Default</th></tr>
+    <tr><td>byte</td><td>8 bits</td><td>-128 to 127</td><td>0</td></tr>
+    <tr><td>short</td><td>16 bits</td><td>-32,768 to 32,767</td><td>0</td></tr>
+    <tr><td>int</td><td>32 bits</td><td>-2,147,483,648 to 2,147,483,647</td><td>0</td></tr>
+    <tr><td>long</td><td>64 bits</td><td>~ ±9.2×10<sup>18</sup> (needs L suffix)</td><td>0L</td></tr>
+    <tr><td>float</td><td>32 bits</td><td>~7 sig figs (needs F suffix)</td><td>0.0f</td></tr>
+    <tr><td>double</td><td>64 bits</td><td>~15 sig figs</td><td>0.0</td></tr>
+    <tr><td>char</td><td>16 bits</td><td>unsigned, 0 to 65,535 (Unicode)</td><td>'\u0000'</td></tr>
+    <tr><td>boolean</td><td>1 bit (JVM-dependent)</td><td>true / false only</td><td>false</td></tr>
+  </table>
+
+  <h3>Casting rules</h3>
+  <ul class="points">
+    <li><b>Widening</b> (small → big, e.g. <code>int</code> → <code>double</code>) happens <b>automatically</b> — no data loss, no cast needed.</li>
+    <li><b>Narrowing</b> (big → small, e.g. <code>double</code> → <code>int</code>) requires an <b>explicit cast</b> and can lose data (truncation, overflow).</li>
+    <li>Casting <code>double</code>→<code>int</code> <b>truncates</b> toward zero — it does not round. <code>(int) 9.99</code> is <code>9</code>, and <code>(int) -9.99</code> is <code>-9</code>.</li>
+    <li><code>char</code> is really an unsigned integer under the hood, so <code>char</code> ↔ <code>int</code> conversions are common trap questions.</li>
+  </ul>
+
+  <div class="callout warn"><b>Common trap:</b> mixing types in an expression. <code>int / int</code> is integer division even if you assign the result to a <code>double</code> — the division happens <i>before</i> the widening.</div>
+
+  <pre class="code"><span class="tag">Primitives.java</span><code><span class="kw">int</span> a = <span class="nm">7</span>, b = <span class="nm">2</span>;
+<span class="kw">double</span> result = a / b;              <span class="cm">// 3.0, NOT 3.5 (int/int truncates first, then widens)</span>
+<span class="kw">double</span> fixed  = (<span class="kw">double</span>) a / b;   <span class="cm">// 3.5 (cast BEFORE the divide)</span>
+
+<span class="kw">double</span> pi = <span class="nm">3.99</span>;
+<span class="kw">int</span> truncated = (<span class="kw">int</span>) pi;         <span class="cm">// 3 (chops decimal, does not round)</span>
+
+<span class="kw">char</span> letter = <span class="str">'A'</span>;
+<span class="kw">int</span> code = letter;                <span class="cm">// 65, widening char -> int is automatic</span>
+<span class="kw">char</span> next = (<span class="kw">char</span>)(letter + <span class="nm">1</span>);   <span class="cm">// 'B', narrowing needs explicit cast</span>
+
+<span class="kw">byte</span> small = (<span class="kw">byte</span>) <span class="nm">200</span>;         <span class="cm">// overflow! byte max is 127 -> wraps to -56</span>
+</code></pre>
+</section>
+
+<section class="topic" id="arithmetic">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">Foundations / <b>Arithmetic.java</b></span></div>
+  <h2><span class="idx">02</span>Arithmetic Operators &amp; String Concatenation</h2>
+  <p class="lede">The six arithmetic operators — <code>+ - * / % ++ --</code> — behave normally on numbers, but <code>+</code> does double duty with <code>String</code>, which is where most trick questions live.</p>
+
+  <h3>Key rules</h3>
+  <ul class="points">
+    <li><code>%</code> is <b>remainder</b>, not true modulo — the sign of the result matches the <b>dividend</b> (left operand): <code>-7 % 3</code> is <code>-1</code>, not <code>2</code>.</li>
+    <li><code>+</code> is <b>left-to-right associative</b>. Once a <code>String</code> appears anywhere in a chain of <code>+</code>, everything to its <b>right</b> becomes concatenation.</li>
+    <li>Anything left of the first <code>String</code> is evaluated as pure math first.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">Arithmetic.java</span><code><span class="kw">System</span>.out.println(<span class="nm">7</span> % <span class="nm">3</span>);         <span class="cm">// 1</span>
+<span class="kw">System</span>.out.println(-<span class="nm">7</span> % <span class="nm">3</span>);        <span class="cm">// -1  (sign follows the dividend, -7)</span>
+<span class="kw">System</span>.out.println(<span class="nm">7</span> % -<span class="nm">3</span>);        <span class="cm">// 1</span>
+
+<span class="cm">// The classic concatenation trap:</span>
+<span class="kw">System</span>.out.println(<span class="nm">1</span> + <span class="nm">2</span> + <span class="str">"3"</span> + <span class="nm">4</span> + <span class="nm">5</span>);   <span class="cm">// "3345"</span>
+<span class="cm">// 1+2 = 3 (both ints, math happens)</span>
+<span class="cm">// 3 + "3" = "33" (String appears -> concatenation begins)</span>
+<span class="cm">// "33" + 4 = "334", "334" + 5 = "3345"</span>
+
+<span class="kw">System</span>.out.println(<span class="str">"Sum: "</span> + <span class="nm">2</span> + <span class="nm">3</span>);       <span class="cm">// "Sum: 23" (String first -> all concatenation)</span>
+<span class="kw">System</span>.out.println(<span class="str">"Sum: "</span> + (<span class="nm">2</span> + <span class="nm">3</span>));     <span class="cm">// "Sum: 5"  (parentheses force the math first)</span>
+</code></pre>
+</section>
+
+<section class="topic" id="assignment">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">Foundations / <b>Assignment.java</b></span></div>
+  <h2><span class="idx">03</span>Assignment Operators</h2>
+  <p class="lede">Compound assignment operators (<code>+= -= *= /= %=</code>) are shorthand for "do the operation, then assign," but they hide an <b>implicit cast</b> that trips people up on narrower types.</p>
+
+  <ul class="points">
+    <li><code>x += y</code> is <b>not exactly</b> <code>x = x + y</code> — it's actually <code>x = (type of x)(x + y)</code>. The compound form inserts a silent cast back to the left-hand side's type.</li>
+    <li>This means compound assignment can compile when the plain form would throw a compiler error.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">Assignment.java</span><code><span class="kw">byte</span> b = <span class="nm">10</span>;
+b = b + <span class="nm">5</span>;      <span class="cm">// COMPILE ERROR: b + 5 promotes to int, can't assign int to byte</span>
+b += <span class="nm">5</span>;         <span class="cm">// OK! Same math, but += silently casts back to byte for you</span>
+
+<span class="kw">int</span> x = <span class="nm">10</span>;
+x /= <span class="nm">3</span>;          <span class="cm">// x = 3  (integer division, same truncation rules apply)</span>
+
+<span class="kw">String</span> s = <span class="str">"a"</span>;
+s += <span class="nm">1</span>;          <span class="cm">// "a1" -- += also triggers String concatenation when needed</span>
+</code></pre>
+</section>
+
+<section class="topic" id="increment">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">Foundations / <b>IncrementDecrement.java</b></span></div>
+  <h2><span class="idx">04</span>Increment &amp; Decrement Operators</h2>
+  <p class="lede"><code>++</code> and <code>--</code> can appear <b>before</b> (prefix) or <b>after</b> (postfix) a variable, and the position changes the <i>value the expression evaluates to</i> even though both versions change the variable itself the same way.</p>
+
+  <ul class="points">
+    <li><b>Prefix</b> (<code>++x</code>): increment first, <i>then</i> the expression uses the new value.</li>
+    <li><b>Postfix</b> (<code>x++</code>): the expression uses the <i>old</i> value, <i>then</i> the variable is incremented.</li>
+    <li>Both leave the variable in the same final state — the difference only shows up when the expression's <i>result</i> is used immediately (assigned, printed, passed as an argument).</li>
+  </ul>
+
+  <pre class="code"><span class="tag">IncrementDecrement.java</span><code><span class="kw">int</span> x = <span class="nm">5</span>;
+<span class="kw">int</span> a = x++;   <span class="cm">// a = 5 (old value used), then x becomes 6</span>
+<span class="kw">System</span>.out.println(a + <span class="str">" "</span> + x);  <span class="cm">// "5 6"</span>
+
+<span class="kw">int</span> y = <span class="nm">5</span>;
+<span class="kw">int</span> bVal = ++y;  <span class="cm">// y becomes 6 first, then bVal = 6</span>
+<span class="kw">System</span>.out.println(bVal + <span class="str">" "</span> + y); <span class="cm">// "6 6"</span>
+
+<span class="cm">// Classic trap: same variable used twice in one expression</span>
+<span class="kw">int</span> i = <span class="nm">1</span>;
+<span class="kw">int</span> result = i++ + ++i;  <span class="cm">// i++ gives 1 (i becomes 2), ++i gives 3 (i becomes 3) -> 1+3=4</span>
+<span class="kw">System</span>.out.println(result + <span class="str">" "</span> + i); <span class="cm">// "4 3"</span>
+</code></pre>
+</section>
+
+<section class="topic" id="boolean-ops">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">Foundations / <b>BooleanLogic.java</b></span></div>
+  <h2><span class="idx">05</span>Boolean Expressions &amp; Operators</h2>
+  <p class="lede">Java's relational and logical operators — <code>== != &lt; &lt;= &gt; &gt;= &amp;&amp; || ! &amp; | ^</code> — split into two families: comparison operators that always return a <code>boolean</code>, and logical operators that combine booleans, with a subtle short-circuit distinction.</p>
+
+  <h3>Short-circuit vs. non-short-circuit</h3>
+  <ul class="points">
+    <li><code>&amp;&amp;</code> and <code>||</code> are <b>short-circuiting</b>: if the left side already determines the answer, the right side is <b>never evaluated</b>.</li>
+    <li><code>&amp;</code> and <code>|</code> can also operate on booleans (not just bits) but always evaluate <b>both</b> sides — used deliberately when the right side has a needed side effect.</li>
+    <li><code>^</code> (XOR) on booleans is true when exactly one side is true.</li>
+  </ul>
+
+  <table class="tt">
+    <tr><th>A</th><th>B</th><th>A &amp;&amp; B</th><th>A || B</th><th>A ^ B</th></tr>
+    <tr><td>T</td><td>T</td><td>T</td><td>T</td><td>F</td></tr>
+    <tr><td>T</td><td>F</td><td>F</td><td>T</td><td>T</td></tr>
+    <tr><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td></tr>
+    <tr><td>F</td><td>F</td><td>F</td><td>F</td><td>F</td></tr>
+  </table>
+
+  <pre class="code"><span class="tag">BooleanLogic.java</span><code><span class="kw">int</span>[] arr = <span class="kw">null</span>;
+<span class="cm">// Short-circuit protects against the null check failing safely:</span>
+<span class="kw">if</span> (arr != <span class="kw">null</span> &amp;&amp; arr.length &gt; <span class="nm">0</span>) { <span class="cm">/* safe: right side skipped if arr is null */</span> }
+
+<span class="kw">int</span> counter = <span class="nm">0</span>;
+<span class="kw">boolean</span> result = (<span class="nm">5</span> &gt; <span class="nm">10</span>) &amp; (++counter &gt; <span class="nm">0</span>);  <span class="cm">// & always evaluates both sides</span>
+<span class="kw">System</span>.out.println(counter);  <span class="cm">// 1 -- the right side ran even though the left was false</span>
+
+<span class="kw">boolean</span> resultSC = (<span class="nm">5</span> &gt; <span class="nm">10</span>) &amp;&amp; (++counter &gt; <span class="nm">0</span>);  <span class="cm">// && short-circuits</span>
+<span class="kw">System</span>.out.println(counter);  <span class="cm">// still 1 -- right side never ran</span>
+</code></pre>
+</section>
+
+<section class="topic" id="bitwise">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">Foundations / <b>Bitwise.java</b></span></div>
+  <h2><span class="idx">06</span>Bitwise Operators</h2>
+  <p class="lede">On integer types, <code>&amp; | ^ ~ &lt;&lt; &gt;&gt;</code> operate directly on the binary representation — bit by bit.</p>
+
+  <ul class="points">
+    <li><code>&amp;</code> AND: 1 only if both bits are 1.</li>
+    <li><code>|</code> OR: 1 if either bit is 1.</li>
+    <li><code>^</code> XOR: 1 if the bits differ.</li>
+    <li><code>~</code> NOT: flips every bit (also flips the sign — this is <b>two's complement</b>, see section 31).</li>
+    <li><code>&lt;&lt;</code> left shift: shifts bits left, filling with 0 — equivalent to multiplying by 2 per shift.</li>
+    <li><code>&gt;&gt;</code> signed right shift: shifts right, filling with the <b>sign bit</b> (preserves negative numbers) — equivalent to dividing by 2 per shift (rounding toward negative infinity).</li>
+  </ul>
+
+  <pre class="code"><span class="tag">Bitwise.java</span><code><span class="kw">int</span> a = <span class="nm">12</span>;   <span class="cm">// 0000 1100</span>
+<span class="kw">int</span> b = <span class="nm">10</span>;   <span class="cm">// 0000 1010</span>
+
+<span class="kw">System</span>.out.println(a &amp; b);   <span class="cm">// 8   (0000 1000)</span>
+<span class="kw">System</span>.out.println(a | b);   <span class="cm">// 14  (0000 1110)</span>
+<span class="kw">System</span>.out.println(a ^ b);   <span class="cm">// 6   (0000 0110)</span>
+<span class="kw">System</span>.out.println(~a);      <span class="cm">// -13 (flips all 32 bits, includes sign)</span>
+<span class="kw">System</span>.out.println(a &lt;&lt; 2);  <span class="cm">// 48  (12 * 4)</span>
+<span class="kw">System</span>.out.println(a &gt;&gt; 2);  <span class="cm">// 3   (12 / 4)</span>
+<span class="kw">System</span>.out.println(-<span class="nm">8</span> &gt;&gt; 1); <span class="cm">// -4  (sign bit preserved, keeps it negative)</span>
+</code></pre>
+  <div class="callout"><b>Rule of thumb:</b> <code>~x</code> always equals <code>-x - 1</code>. That single identity solves most "what is ~N" questions instantly.</div>
+</section>
+
+<section class="topic" id="branching">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">Foundations / <b>Branching.java</b></span></div>
+  <h2><span class="idx">07</span>Branching</h2>
+  <p class="lede">Java's decision constructs: <code>if</code>, <code>if/else</code>, the ternary <code>?:</code>, and <code>switch</code> (with <code>break</code> to prevent fall-through).</p>
+
+  <ul class="points">
+    <li>The ternary <code>cond ? a : b</code> is an <b>expression</b>, not a statement — it produces a value, so it can be nested and assigned.</li>
+    <li><code>switch</code> without <code>break</code> <b>falls through</b> to the next case — this is a favorite trace-the-code question.</li>
+    <li>Modern Java also supports switch expressions with <code>-&gt;</code> (no fall-through), but classic colon-style <code>switch</code> is what the written test traces most.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">Branching.java</span><code><span class="kw">int</span> grade = <span class="nm">2</span>;
+<span class="kw">String</span> label = (grade == <span class="nm">1</span>) ? <span class="str">"Freshman"</span> : (grade == <span class="nm">2</span>) ? <span class="str">"Sophomore"</span> : <span class="str">"Other"</span>;
+<span class="cm">// label = "Sophomore" -- ternaries chain right-to-left</span>
+
+<span class="kw">int</span> day = <span class="nm">3</span>;
+<span class="kw">switch</span> (day) {
+    <span class="kw">case</span> <span class="nm">1</span>: <span class="kw">System</span>.out.print(<span class="str">"Mon "</span>);
+    <span class="kw">case</span> <span class="nm">2</span>: <span class="kw">System</span>.out.print(<span class="str">"Tue "</span>);
+    <span class="kw">case</span> <span class="nm">3</span>: <span class="kw">System</span>.out.print(<span class="str">"Wed "</span>);   <span class="cm">// match starts here</span>
+    <span class="kw">case</span> <span class="nm">4</span>: <span class="kw">System</span>.out.print(<span class="str">"Thu "</span>); <span class="kw">break</span>;  <span class="cm">// falls into 4, then breaks</span>
+    <span class="kw">case</span> <span class="nm">5</span>: <span class="kw">System</span>.out.print(<span class="str">"Fri "</span>);
+    <span class="kw">default</span>: <span class="kw">System</span>.out.print(<span class="str">"?"</span>);
+}
+<span class="cm">// Output: "Wed Thu " -- prints every case from the match until the next break</span>
+</code></pre>
+</section>
+
+<section class="topic" id="looping">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">Foundations / <b>Looping.java</b></span></div>
+  <h2><span class="idx">08</span>Looping</h2>
+  <p class="lede"><code>while</code>, <code>for</code>, the enhanced (for-each) <code>for</code>, <code>do/while</code>, plus flow control <code>break</code>, <code>continue</code>, and <code>return</code>.</p>
+
+  <ul class="points">
+    <li><code>do/while</code> always executes the body <b>at least once</b> — condition is checked after.</li>
+    <li>Enhanced <code>for (Type item : collection)</code> gives read access to each element but <b>cannot</b> change the index or skip elements, and modifying a primitive item does not change the original array.</li>
+    <li><code>break</code> exits the nearest enclosing loop entirely; <code>continue</code> skips to the next iteration; <code>return</code> exits the whole method.</li>
+    <li>A classic gotcha: <code>break</code>/<code>continue</code> only affect the <b>innermost</b> loop unless a labeled break is used.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">Looping.java</span><code><span class="kw">int</span> count = <span class="nm">0</span>;
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="nm">0</span>; i &lt; <span class="nm">5</span>; i++) {
+    <span class="kw">if</span> (i == <span class="nm">2</span>) <span class="kw">continue</span>;   <span class="cm">// skip printing 2</span>
+    <span class="kw">if</span> (i == <span class="nm">4</span>) <span class="kw">break</span>;      <span class="cm">// stop before printing 4</span>
+    <span class="kw">System</span>.out.print(i + <span class="str">" "</span>);
+}
+<span class="cm">// Output: "0 1 3 "</span>
+
+<span class="kw">int</span>[] nums = {<span class="nm">10</span>, <span class="nm">20</span>, <span class="nm">30</span>};
+<span class="kw">for</span> (<span class="kw">int</span> n : nums) { n = n * <span class="nm">2</span>; }  <span class="cm">// does NOT modify nums[] -- n is a copy</span>
+<span class="kw">System</span>.out.println(nums[<span class="nm">0</span>]);  <span class="cm">// still 10</span>
+
+<span class="kw">int</span> x = <span class="nm">0</span>;
+<span class="kw">do</span> { <span class="kw">System</span>.out.print(x + <span class="str">" "</span>); x++; } <span class="kw">while</span> (x &lt; <span class="nm">0</span>);
+<span class="cm">// Output: "0 " -- body always runs once even though condition is false immediately</span>
+</code></pre>
+</section>
+
+<section class="topic" id="output">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">Foundations / <b>Output.java</b></span></div>
+  <h2><span class="idx">09</span>Output Formatting: print / println / printf</h2>
+  <p class="lede"><code>System.out.print()</code> and <code>println()</code> just dump text; <code>printf()</code> gives precise control with format specifiers — this is question #3 on every written test, so precision matters.</p>
+
+  <table class="tt">
+    <tr><th>Specifier</th><th>Meaning</th></tr>
+    <tr><td>%d</td><td>integer</td></tr>
+    <tr><td>%f</td><td>floating point (defaults to 6 decimal places)</td></tr>
+    <tr><td>%s</td><td>String (or anything via toString())</td></tr>
+    <tr><td>%n / \n</td><td>newline</td></tr>
+    <tr><td>\\</td><td>literal backslash</td></tr>
+    <tr><td>\"</td><td>literal double-quote</td></tr>
+  </table>
+
+  <pre class="code"><span class="tag">Output.java</span><code><span class="kw">System</span>.out.print(<span class="str">"No newline"</span>);      <span class="cm">// cursor stays on same line</span>
+<span class="kw">System</span>.out.println(<span class="str">"With newline"</span>);  <span class="cm">// moves to next line after</span>
+
+<span class="kw">System</span>.out.printf(<span class="str">"%d apples%n"</span>, <span class="nm">5</span>);              <span class="cm">// "5 apples"</span>
+<span class="kw">System</span>.out.printf(<span class="str">"%.2f"</span>, <span class="nm">3.14159</span>);              <span class="cm">// "3.14" -- .2 controls decimal places</span>
+<span class="kw">System</span>.out.printf(<span class="str">"%5d|%n"</span>, <span class="nm">42</span>);                    <span class="cm">// "   42|" -- width 5, right-justified</span>
+<span class="kw">System</span>.out.printf(<span class="str">"%-5d|%n"</span>, <span class="nm">42</span>);                   <span class="cm">// "42   |" -- left-justified</span>
+<span class="kw">System</span>.out.println(<span class="str">"Tab:\tQuote:\"\\n means newline\\\\"</span>);
+<span class="cm">// Output: Tab:    Quote:"\n means newline\</span>
+</code></pre>
+  <div class="callout"><b>Watch for:</b> <code>%f</code> with no precision specifier prints <b>6 decimal places</b> by default — e.g. <code>3.14</code> becomes <code>3.140000</code>.</div>
+</section>
+
+<section class="topic" id="parsing">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">Foundations / <b>Parsing.java</b></span></div>
+  <h2><span class="idx">10</span>Parsing</h2>
+  <p class="lede">Converting text to usable data: <code>String.split()</code> to break a line into pieces, and <code>Integer.parseInt()</code> / <code>Double.parseDouble()</code> to turn text into numbers.</p>
+
+  <ul class="points">
+    <li><code>split(regex)</code> takes a <b>regular expression</b>, not a plain string — characters like <code>.</code> or <code>|</code> need escaping.</li>
+    <li><code>parseInt</code>/<code>parseDouble</code> throw a <code>NumberFormatException</code> on anything that isn't a clean number (extra spaces, letters, empty string).</li>
+    <li>Splitting on a single space won't handle multiple consecutive spaces correctly — use <code>"\\s+"</code> for that.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">Parsing.java</span><code><span class="kw">String</span> line = <span class="str">"12,7,45,3"</span>;
+<span class="kw">String</span>[] parts = line.split(<span class="str">","</span>);         <span class="cm">// ["12","7","45","3"]</span>
+<span class="kw">int</span> sum = <span class="nm">0</span>;
+<span class="kw">for</span> (<span class="kw">String</span> p : parts) sum += <span class="kw">Integer</span>.parseInt(p);
+<span class="kw">System</span>.out.println(sum);                     <span class="cm">// 67</span>
+
+<span class="kw">String</span> priceText = <span class="str">"19.99"</span>;
+<span class="kw">double</span> price = <span class="kw">Double</span>.parseDouble(priceText); <span class="cm">// 19.99</span>
+
+<span class="kw">String</span> messy = <span class="str">"3.14.159"</span>.split(<span class="str">"\\."</span>)[<span class="nm">0</span>]; <span class="cm">// "." must be escaped in regex</span>
+<span class="kw">System</span>.out.println(messy);                   <span class="cm">// "3"</span>
+</code></pre>
+</section>
+<section class="topic" id="classes">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">OOP / <b>UserClasses.java</b></span></div>
+  <h2><span class="idx">11</span>User-Defined Classes</h2>
+  <p class="lede">Constructors, methods, instance variables, access modifiers, overloading vs. overriding, and the meaning of <code>final</code>/<code>static</code> in different contexts.</p>
+
+  <ul class="points">
+    <li><b>Constructor</b>: same name as the class, no return type, runs once when <code>new</code> is called.</li>
+    <li><b>private</b> members are visible only inside the class; <b>public</b> members are visible everywhere.</li>
+    <li><b>Overloading</b>: same method name, <i>different parameter list</i> (type/count), resolved at <b>compile time</b>.</li>
+    <li><b>Overriding</b>: a subclass provides its own version of a superclass method with the <i>same signature</i>, resolved at <b>run time</b> (polymorphism).</li>
+    <li><code>final</code> on a local variable/parameter: value can't be reassigned once set.</li>
+    <li><code>static final</code> on a class variable: a constant shared by all instances (e.g. <code>public static final double PI</code>).</li>
+    <li><code>static</code> method: belongs to the class, not an instance — can't use <code>this</code> or access instance variables directly.</li>
+    <li><code>static</code> non-final variable: shared state across <b>all</b> instances of the class — changing it in one object changes it for every object.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">Student.java</span><code><span class="kw">public</span> <span class="kw">class</span> <span class="tp">Student</span> {
+    <span class="kw">private</span> <span class="tp">String</span> name;              <span class="cm">// instance variable</span>
+    <span class="kw">private</span> <span class="kw">int</span> gpaPoints;
+    <span class="kw">static</span> <span class="kw">int</span> totalStudents = <span class="nm">0</span>;    <span class="cm">// shared across ALL Student objects</span>
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">final</span> <span class="kw">int</span> MAX_GPA = <span class="nm">400</span>; <span class="cm">// class-wide constant</span>
+
+    <span class="kw">public</span> <span class="tp">Student</span>(<span class="tp">String</span> name) {         <span class="cm">// constructor</span>
+        <span class="kw">this</span>.name = name;
+        totalStudents++;                    <span class="cm">// every new Student bumps the shared counter</span>
+    }
+
+    <span class="kw">public</span> <span class="kw">void</span> setScore(<span class="kw">int</span> pts) { gpaPoints = pts; }      <span class="cm">// overload #1</span>
+    <span class="kw">public</span> <span class="kw">void</span> setScore(<span class="kw">int</span> pts, <span class="kw">boolean</span> curve) {   <span class="cm">// overload #2 -- different params</span>
+        gpaPoints = curve ? pts + <span class="nm">10</span> : pts;
+    }
+
+    <span class="fn">@Override</span>
+    <span class="kw">public</span> <span class="tp">String</span> toString() { <span class="kw">return</span> name + <span class="str">": "</span> + gpaPoints; } <span class="cm">// overriding Object's method</span>
+}
+</code></pre>
+</section>
+
+<section class="topic" id="oop">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">OOP / <b>Principles.java</b></span></div>
+  <h2><span class="idx">12</span>Object-Oriented Principles</h2>
+  <p class="lede">The four pillars: <b>inheritance</b>, <b>encapsulation</b>, <b>abstraction</b> (abstract classes), and <b>polymorphism</b> (interfaces + overriding).</p>
+
+  <ul class="points">
+    <li><b>Inheritance</b> (<code>extends</code>): a subclass gets all non-private members of its superclass and can add or override behavior.</li>
+    <li><b>Encapsulation</b>: hiding internal state behind <code>private</code> fields, exposed only through public getters/setters — protects invariants.</li>
+    <li><b>Abstract class</b>: cannot be instantiated directly; may mix concrete methods with <code>abstract</code> methods that subclasses <b>must</b> implement.</li>
+    <li><b>Interface</b>: a pure contract (historically all-abstract; modern Java allows default methods) — a class can implement <b>multiple</b> interfaces but extend only <b>one</b> class.</li>
+    <li><b>Polymorphism</b>: a superclass/interface reference can point to any subclass object, and calling an overridden method invokes the <b>actual object's</b> version, not the reference type's.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">Shapes.java</span><code><span class="kw">abstract</span> <span class="kw">class</span> <span class="tp">Shape</span> {
+    <span class="kw">abstract</span> <span class="kw">double</span> area();               <span class="cm">// no body -- subclasses MUST implement</span>
+    <span class="kw">void</span> describe() { <span class="kw">System</span>.out.println(<span class="str">"Area: "</span> + area()); } <span class="cm">// concrete, shared</span>
+}
+<span class="kw">class</span> <span class="tp">Circle</span> <span class="kw">extends</span> <span class="tp">Shape</span> {
+    <span class="kw">double</span> r;
+    <span class="tp">Circle</span>(<span class="kw">double</span> r) { <span class="kw">this</span>.r = r; }
+    <span class="fn">@Override</span> <span class="kw">double</span> area() { <span class="kw">return</span> <span class="kw">Math</span>.PI * r * r; }
+}
+<span class="kw">class</span> <span class="tp">Square</span> <span class="kw">extends</span> <span class="tp">Shape</span> {
+    <span class="kw">double</span> s;
+    <span class="tp">Square</span>(<span class="kw">double</span> s) { <span class="kw">this</span>.s = s; }
+    <span class="fn">@Override</span> <span class="kw">double</span> area() { <span class="kw">return</span> s * s; }
+}
+
+<span class="cm">// Polymorphism in action: same reference type, different runtime behavior</span>
+<span class="tp">Shape</span>[] shapes = { <span class="kw">new</span> <span class="tp">Circle</span>(<span class="nm">2</span>), <span class="kw">new</span> <span class="tp">Square</span>(<span class="nm">3</span>) };
+<span class="kw">for</span> (<span class="tp">Shape</span> s : shapes) s.describe();  <span class="cm">// calls each object's own area(), decided at runtime</span>
+</code></pre>
+</section>
+
+<section class="topic" id="casting">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">OOP / <b>Upcasting.java</b></span></div>
+  <h2><span class="idx">13</span>Conversion to Supertypes and (Subtype) Casts</h2>
+  <p class="lede">Assigning a subclass object to a superclass reference (<b>upcasting</b>) is automatic. Going the other way (<b>downcasting</b>) needs an explicit cast and can fail at runtime.</p>
+
+  <ul class="points">
+    <li><b>Upcast</b> (implicit): <code>Shape s = new Circle(2);</code> — always safe, since a Circle <i>is a</i> Shape.</li>
+    <li><b>Downcast</b> (explicit): <code>Circle c = (Circle) s;</code> — only safe if <code>s</code> actually refers to a Circle object; otherwise throws <code>ClassCastException</code> at runtime.</li>
+    <li>The reference type limits which methods you can call <b>without casting</b> — even if the actual object has more methods available.</li>
+    <li>Use <code>instanceof</code> to check before downcasting safely.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">Upcasting.java</span><code><span class="tp">Shape</span> s = <span class="kw">new</span> <span class="tp">Circle</span>(<span class="nm">5</span>);      <span class="cm">// upcast: implicit, always legal</span>
+<span class="cm">// s.r would NOT compile -- Shape reference doesn't know about Circle's fields</span>
+
+<span class="kw">if</span> (s <span class="kw">instanceof</span> <span class="tp">Circle</span>) {
+    <span class="tp">Circle</span> c = (<span class="tp">Circle</span>) s;      <span class="cm">// downcast: explicit, safe because we checked first</span>
+    <span class="kw">System</span>.out.println(c.r);
+}
+
+<span class="tp">Shape</span> other = <span class="kw">new</span> <span class="tp">Square</span>(<span class="nm">4</span>);
+<span class="tp">Circle</span> bad = (<span class="tp">Circle</span>) other;   <span class="cm">// compiles, but throws ClassCastException at runtime!</span>
+</code></pre>
+</section>
+
+<section class="topic" id="refcompare">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">OOP / <b>Equality.java</b></span></div>
+  <h2><span class="idx">14</span>Comparison of Reference Types</h2>
+  <p class="lede">The single most-tested distinction in Java: <code>==</code> compares <b>references</b> (memory identity), while <code>.equals()</code> compares <b>content</b> — and only if the class defines it that way.</p>
+
+  <ul class="points">
+    <li><code>==</code> on objects: <code>true</code> only if both variables point to the <b>exact same object</b> in memory.</li>
+    <li><code>.equals()</code>: default (from <code>Object</code>) behaves like <code>==</code>, but <code>String</code>, wrapper classes, and well-designed user classes <b>override</b> it to compare actual contents.</li>
+    <li><code>Comparable.compareTo()</code>: returns negative/zero/positive to establish <b>ordering</b> (for sorting), not just equality.</li>
+    <li>String literals are <b>interned</b> (pooled) — two identical literals often share the same reference, but <code>new String(...)</code> forces a distinct object.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">Equality.java</span><code><span class="tp">String</span> a = <span class="str">"hello"</span>;
+<span class="tp">String</span> b = <span class="str">"hello"</span>;
+<span class="tp">String</span> c = <span class="kw">new</span> <span class="tp">String</span>(<span class="str">"hello"</span>);
+
+<span class="kw">System</span>.out.println(a == b);        <span class="cm">// true  -- both literals, same pooled object</span>
+<span class="kw">System</span>.out.println(a == c);        <span class="cm">// false -- c is a separate object on the heap</span>
+<span class="kw">System</span>.out.println(a.equals(c));   <span class="cm">// true  -- String overrides equals() to compare characters</span>
+
+<span class="kw">class</span> <span class="tp">Point</span> <span class="kw">implements</span> <span class="tp">Comparable</span>&lt;<span class="tp">Point</span>&gt; {
+    <span class="kw">int</span> x;
+    <span class="tp">Point</span>(<span class="kw">int</span> x) { <span class="kw">this</span>.x = x; }
+    <span class="fn">public</span> <span class="kw">int</span> compareTo(<span class="tp">Point</span> other) { <span class="kw">return</span> <span class="kw">this</span>.x - other.x; } <span class="cm">// negative if this < other</span>
+}
+<span class="tp">Point</span> p1 = <span class="kw">new</span> <span class="tp">Point</span>(<span class="nm">3</span>), p2 = <span class="kw">new</span> <span class="tp">Point</span>(<span class="nm">7</span>);
+<span class="kw">System</span>.out.println(p1.compareTo(p2));  <span class="cm">// negative -- p1 sorts before p2</span>
+</code></pre>
+  <div class="callout warn"><b>Never</b> use <code>==</code> to compare <code>String</code> content — it's a classic UIL trap answer choice.</div>
+</section>
+
+<section class="topic" id="enums">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">OOP / <b>Enums.java</b></span></div>
+  <h2><span class="idx">15</span>Enumerated Data Types</h2>
+  <p class="lede">An <code>enum</code> defines a fixed, named set of constants — safer and more readable than using raw ints or Strings to represent a limited set of options.</p>
+
+  <ul class="points">
+    <li>Enum constants are compared safely with <code>==</code> (they're singleton instances).</li>
+    <li><code>.ordinal()</code> gives the 0-based position in declaration order; <code>.name()</code> gives the exact identifier as a String.</li>
+    <li>Enums can have fields, constructors, and methods, just like classes — and can even override methods per-constant.</li>
+    <li>Works naturally in a <code>switch</code> statement.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">Direction.java</span><code><span class="kw">enum</span> <span class="tp">Direction</span> {
+    NORTH, SOUTH, EAST, WEST;
+}
+
+<span class="tp">Direction</span> d = <span class="tp">Direction</span>.EAST;
+<span class="kw">System</span>.out.println(d.ordinal());  <span class="cm">// 2 (0=NORTH, 1=SOUTH, 2=EAST, 3=WEST)</span>
+<span class="kw">System</span>.out.println(d.name());     <span class="cm">// "EAST"</span>
+<span class="kw">System</span>.out.println(d == <span class="tp">Direction</span>.EAST); <span class="cm">// true -- enums compare safely with ==</span>
+
+<span class="kw">switch</span> (d) {
+    <span class="kw">case</span> NORTH: <span class="kw">System</span>.out.println(<span class="str">"Up"</span>); <span class="kw">break</span>;
+    <span class="kw">case</span> EAST:  <span class="kw">System</span>.out.println(<span class="str">"Right"</span>); <span class="kw">break</span>;
+    <span class="kw">default</span>:  <span class="kw">System</span>.out.println(<span class="str">"Other"</span>);
+}
+
+<span class="cm">// Enum with fields:</span>
+<span class="kw">enum</span> <span class="tp">Planet</span> {
+    MERCURY(<span class="nm">3.3e23</span>), EARTH(<span class="nm">5.9e24</span>);
+    <span class="kw">final</span> <span class="kw">double</span> mass;
+    <span class="tp">Planet</span>(<span class="kw">double</span> mass) { <span class="kw">this</span>.mass = mass; }
+}
+</code></pre>
+</section>
+
+<section class="topic" id="arrays">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">Collections / <b>Arrays.java</b></span></div>
+  <h2><span class="idx">16</span>Arrays</h2>
+  <p class="lede">Fixed-size, indexed containers of a single type — including <b>arrays of arrays</b> (2D/jagged arrays) and named-array initialization syntax.</p>
+
+  <ul class="points">
+    <li>Arrays are <b>zero-indexed</b> and fixed length once created — <code>.length</code> is a field, not a method.</li>
+    <li>2D arrays in Java are really <b>arrays of arrays</b> — each row can have a different length (jagged arrays).</li>
+    <li>Array elements default to their type's default value: <code>0</code> for numerics, <code>false</code> for boolean, <code>null</code> for objects.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">Arrays.java</span><code><span class="kw">int</span>[] a1 = <span class="kw">new</span> <span class="kw">int</span>[<span class="nm">5</span>];                 <span class="cm">// all zeros: [0,0,0,0,0]</span>
+<span class="kw">int</span>[] a2 = {<span class="nm">10</span>, <span class="nm">20</span>, <span class="nm">30</span>};            <span class="cm">// named initialization</span>
+<span class="kw">int</span>[][] grid = <span class="kw">new</span> <span class="kw">int</span>[<span class="nm">3</span>][<span class="nm">4</span>];         <span class="cm">// 3 rows x 4 cols, all zero</span>
+
+<span class="cm">// Jagged array -- rows can differ in length</span>
+<span class="kw">int</span>[][] jagged = <span class="kw">new</span> <span class="kw">int</span>[<span class="nm">3</span>][];
+jagged[<span class="nm">0</span>] = <span class="kw">new</span> <span class="kw">int</span>[]{<span class="nm">1</span>};
+jagged[<span class="nm">1</span>] = <span class="kw">new</span> <span class="kw">int</span>[]{<span class="nm">1</span>, <span class="nm">2</span>};
+jagged[<span class="nm">2</span>] = <span class="kw">new</span> <span class="kw">int</span>[]{<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>};
+
+<span class="kw">for</span> (<span class="kw">int</span> row = <span class="nm">0</span>; row &lt; jagged.length; row++)
+    <span class="kw">System</span>.out.println(<span class="str">"Row "</span> + row + <span class="str">" length: "</span> + jagged[row].length);
+</code></pre>
+</section>
+
+<section class="topic" id="collections">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">Collections / <b>Generics.java</b></span></div>
+  <h2><span class="idx">17</span>Generic Collections</h2>
+  <p class="lede">The Java Collections Framework: <code>List</code>, <code>Set</code>, <code>Map</code>, <code>Stack</code>, <code>Queue</code>, <code>PriorityQueue</code>, backed by implementations like <code>ArrayList</code>, <code>LinkedList</code>, <code>HashSet</code>, <code>TreeSet</code>, <code>HashMap</code>, <code>TreeMap</code>.</p>
+
+  <table class="tt">
+    <tr><th>Interface</th><th>Common impl.</th><th>Key trait</th></tr>
+    <tr><td>List</td><td>ArrayList, LinkedList</td><td>ordered, allows duplicates, index access</td></tr>
+    <tr><td>Set</td><td>HashSet, TreeSet</td><td>no duplicates; TreeSet keeps sorted order</td></tr>
+    <tr><td>Map</td><td>HashMap, TreeMap</td><td>key→value pairs; TreeMap keeps keys sorted</td></tr>
+    <tr><td>Queue</td><td>LinkedList, PriorityQueue</td><td>FIFO; PriorityQueue orders by priority</td></tr>
+    <tr><td>Stack</td><td>Stack / ArrayDeque</td><td>LIFO — push/pop</td></tr>
+  </table>
+
+  <ul class="points">
+    <li><code>ArrayList</code>: fast random access (index), slower inserts in the middle. <code>LinkedList</code>: fast inserts/removals at ends, slower random access.</li>
+    <li><code>HashSet</code>/<code>HashMap</code>: no guaranteed order, O(1) average lookup. <code>TreeSet</code>/<code>TreeMap</code>: sorted order, O(log n) operations.</li>
+    <li><code>PriorityQueue</code>: default is a <b>min-heap</b> — <code>.poll()</code> always returns the smallest element (per natural ordering or a supplied Comparator).</li>
+    <li>Generics (<code>&lt;Type&gt;</code>) give compile-time type safety — no manual casting needed when retrieving elements.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">Generics.java</span><code><span class="tp">List</span>&lt;<span class="tp">Integer</span>&gt; list = <span class="kw">new</span> <span class="tp">ArrayList</span>&lt;&gt;();
+list.add(<span class="nm">5</span>); list.add(<span class="nm">1</span>); list.add(<span class="nm">3</span>);
+
+<span class="tp">Map</span>&lt;<span class="tp">String</span>, <span class="tp">Integer</span>&gt; ages = <span class="kw">new</span> <span class="tp">HashMap</span>&lt;&gt;();
+ages.put(<span class="str">"Sam"</span>, <span class="nm">17</span>);
+ages.put(<span class="str">"Sam"</span>, <span class="nm">18</span>);            <span class="cm">// overwrites -- keys are unique</span>
+<span class="kw">System</span>.out.println(ages.get(<span class="str">"Sam"</span>)); <span class="cm">// 18</span>
+
+<span class="tp">PriorityQueue</span>&lt;<span class="tp">Integer</span>&gt; pq = <span class="kw">new</span> <span class="tp">PriorityQueue</span>&lt;&gt;();
+pq.add(<span class="nm">5</span>); pq.add(<span class="nm">1</span>); pq.add(<span class="nm">9</span>);
+<span class="kw">System</span>.out.println(pq.poll());  <span class="cm">// 1 -- min-heap always pops the smallest</span>
+
+<span class="tp">TreeSet</span>&lt;<span class="tp">Integer</span>&gt; sorted = <span class="kw">new</span> <span class="tp">TreeSet</span>&lt;&gt;(<span class="tp">List</span>.of(<span class="nm">9</span>,<span class="nm">2</span>,<span class="nm">5</span>));
+<span class="kw">System</span>.out.println(sorted);     <span class="cm">// [2, 5, 9] -- always kept in sorted order</span>
+</code></pre>
+</section>
+
+<section class="topic" id="regex">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">Collections / <b>Regex.java</b></span></div>
+  <h2><span class="idx">18</span>Regular Expressions: Pattern &amp; Matcher</h2>
+  <p class="lede"><code>java.util.regex.Pattern</code> compiles a regex, and <code>Matcher</code> applies it to a String to test, find, or extract matches.</p>
+
+  <ul class="points">
+    <li><code>Pattern.compile(regex)</code> → <code>.matcher(input)</code> → then call <code>.matches()</code> (whole string), <code>.find()</code> (any match), or <code>.group()</code> (extract text).</li>
+    <li>Common regex tokens: <code>\d</code> digit, <code>\w</code> word char, <code>+</code> one or more, <code>*</code> zero or more, <code>?</code> optional, <code>[...]</code> character class, <code>^</code>/<code>$</code> anchors.</li>
+    <li><code>String.matches(regex)</code> is a shortcut for a full-string match without building Pattern/Matcher explicitly.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">Regex.java</span><code><span class="kw">import</span> java.util.regex.*;
+
+<span class="tp">Pattern</span> p = <span class="tp">Pattern</span>.compile(<span class="str">"\\d+"</span>);        <span class="cm">// one or more digits</span>
+<span class="tp">Matcher</span> m = p.matcher(<span class="str">"Room 42, Bldg 7"</span>);
+<span class="kw">while</span> (m.find()) {
+    <span class="kw">System</span>.out.println(m.group());       <span class="cm">// prints "42" then "7"</span>
+}
+
+<span class="kw">boolean</span> isPhone = <span class="str">"512-555-1234"</span>.matches(<span class="str">"\\d{3}-\\d{3}-\\d{4}"</span>);
+<span class="kw">System</span>.out.println(isPhone);              <span class="cm">// true</span>
+</code></pre>
+</section>
+
+<section class="topic" id="sortmethods">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">Collections / <b>Sorting.java</b></span></div>
+  <h2><span class="idx">19</span>Arrays.sort() and Collections.sort()</h2>
+  <p class="lede">Java's built-in sort utilities — one for arrays, one for <code>List</code>s — both support natural ordering or a custom <code>Comparator</code>.</p>
+
+  <ul class="points">
+    <li><code>Arrays.sort(arr)</code> sorts a primitive or object array in place, ascending.</li>
+    <li><code>Collections.sort(list)</code> sorts a <code>List</code> in place — the elements must implement <code>Comparable</code>, or you pass a <code>Comparator</code>.</li>
+    <li>A <code>Comparator</code> lets you sort by custom rules (e.g. descending, or by a field) without changing the class itself.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">Sorting.java</span><code><span class="kw">int</span>[] nums = {<span class="nm">5</span>, <span class="nm">2</span>, <span class="nm">9</span>, <span class="nm">1</span>};
+<span class="kw">Arrays</span>.sort(nums);                     <span class="cm">// [1, 2, 5, 9]</span>
+
+<span class="tp">List</span>&lt;<span class="tp">String</span>&gt; names = <span class="kw">new</span> <span class="tp">ArrayList</span>&lt;&gt;(<span class="tp">List</span>.of(<span class="str">"Zoe"</span>, <span class="str">"Amy"</span>, <span class="str">"Max"</span>));
+<span class="kw">Collections</span>.sort(names);               <span class="cm">// natural order: [Amy, Max, Zoe]</span>
+
+<span class="cm">// Custom comparator: sort descending by length</span>
+names.sort((a, b) -&gt; b.length() - a.length());
+<span class="kw">System</span>.out.println(names);
+
+<span class="cm">// Same idea with Comparator.comparing:</span>
+names.sort(<span class="tp">Comparator</span>.comparing(<span class="tp">String</span>::length).reversed());
+</code></pre>
+</section>
+
+<section class="topic" id="stdlib">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">Collections / <b>StdLib.java</b></span></div>
+  <h2><span class="idx">20</span>Java Standard Library</h2>
+  <p class="lede">The everyday toolkit: <code>String</code>, <code>Integer</code>, <code>Double</code>, <code>Character</code>, <code>Math</code>, <code>Object</code>, <code>Comparable</code>, <code>Scanner</code>, <code>File</code>, <code>Random</code>, <code>Arrays</code>, <code>Assert</code>.</p>
+
+  <div class="grid2">
+    <div>
+      <h3>String</h3>
+      <ul class="points">
+        <li><code>.length()</code>, <code>.charAt(i)</code>, <code>.substring(a,b)</code></li>
+        <li><code>.indexOf()</code>, <code>.toUpperCase()</code>, <code>.trim()</code></li>
+        <li>Strings are <b>immutable</b> — every "modifying" method returns a new String.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Math &amp; wrappers</h3>
+      <ul class="points">
+        <li><code>Math.abs, pow, sqrt, max, min, floor, ceil, round</code></li>
+        <li><code>Character.isDigit()</code>, <code>isLetter()</code>, <code>isUpperCase()</code></li>
+        <li><code>Integer.MAX_VALUE</code>, <code>MIN_VALUE</code> — key for overflow questions.</li>
+      </ul>
+    </div>
+  </div>
+
+  <pre class="code"><span class="tag">StdLib.java</span><code><span class="tp">String</span> s = <span class="str">"Hello World"</span>;
+<span class="kw">System</span>.out.println(s.substring(<span class="nm">6</span>));      <span class="cm">// "World"</span>
+<span class="kw">System</span>.out.println(s.indexOf(<span class="str">"o"</span>));       <span class="cm">// 4 (first match)</span>
+<span class="kw">System</span>.out.println(s.replace(<span class="str">"l"</span>, <span class="str">"L"</span>)); <span class="cm">// "HeLLo WorLd"</span>
+
+<span class="kw">System</span>.out.println(<span class="kw">Math</span>.pow(<span class="nm">2</span>, <span class="nm">10</span>));      <span class="cm">// 1024.0</span>
+<span class="kw">System</span>.out.println(<span class="kw">Integer</span>.MAX_VALUE + <span class="nm">1</span>); <span class="cm">// overflows to Integer.MIN_VALUE</span>
+
+<span class="tp">Scanner</span> sc = <span class="kw">new</span> <span class="tp">Scanner</span>(<span class="kw">System</span>.in);
+<span class="kw">int</span> n = sc.nextInt();                 <span class="cm">// reads one int token from input</span>
+
+<span class="tp">Random</span> rand = <span class="kw">new</span> <span class="tp">Random</span>(<span class="nm">42</span>);          <span class="cm">// seeded -- reproducible sequence</span>
+<span class="kw">System</span>.out.println(rand.nextInt(<span class="nm">100</span>)); <span class="cm">// 0-99</span>
+</code></pre>
+  <div class="callout"><b>Scanner vs. File:</b> <code>new Scanner(System.in)</code> reads keyboard input; <code>new Scanner(new File("data.txt"))</code> reads from a file, and requires handling/declaring <code>FileNotFoundException</code>.</div>
+</section>
+
+<section class="topic" id="lambdas">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">Collections / <b>Lambdas.java</b></span></div>
+  <h2><span class="idx">21</span>Lambda Expressions &amp; Functional Interfaces</h2>
+  <p class="lede">A <b>functional interface</b> has exactly one abstract method; a <b>lambda</b> is a compact, inline implementation of that method — Java's answer to "pass behavior as a value."</p>
+
+  <ul class="points">
+    <li>Syntax: <code>(parameters) -&gt; expression</code> or <code>(parameters) -&gt; { statements; }</code>.</li>
+    <li>Common built-in functional interfaces: <code>Runnable</code> (no args, no return), <code>Comparator&lt;T&gt;</code> (two args, int), <code>Predicate&lt;T&gt;</code> (one arg, boolean), <code>Function&lt;T,R&gt;</code> (one arg, returns R).</li>
+    <li>Method references (<code>ClassName::methodName</code>) are shorthand for a lambda that just calls an existing method.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">Lambdas.java</span><code><span class="cm">// Comparator as a lambda -- sort strings by length</span>
+<span class="tp">List</span>&lt;<span class="tp">String</span>&gt; words = <span class="kw">new</span> <span class="tp">ArrayList</span>&lt;&gt;(<span class="tp">List</span>.of(<span class="str">"kiwi"</span>, <span class="str">"fig"</span>, <span class="str">"banana"</span>));
+words.sort((a, b) -&gt; a.length() - b.length());
+<span class="kw">System</span>.out.println(words);   <span class="cm">// [fig, kiwi, banana]</span>
+
+<span class="cm">// Predicate: a lambda that tests true/false</span>
+<span class="tp">Predicate</span>&lt;<span class="tp">Integer</span>&gt; isEven = n -&gt; n % <span class="nm">2</span> == <span class="nm">0</span>;
+<span class="kw">System</span>.out.println(isEven.test(<span class="nm">4</span>));  <span class="cm">// true</span>
+
+<span class="cm">// Method reference shorthand</span>
+words.forEach(<span class="kw">System</span>.out::println);   <span class="cm">// same as: w -> System.out.println(w)</span>
+</code></pre>
+</section>
+
+<section class="topic" id="datastructures">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">DSA / <b>DataStructures.md</b></span></div>
+  <h2><span class="idx">22</span>Data Structures</h2>
+  <p class="lede">A tour of the structures the contest expects you to recognize and reason about: arrays/lists, stacks/queues, linked lists, trees, heaps, hash tables, graphs, tries, disjoint set union, segment trees, and Fenwick trees.</p>
+
+  <table class="tt">
+    <tr><th>Structure</th><th>Access</th><th>Insert/Delete</th><th>Use case</th></tr>
+    <tr><td>Array / ArrayList</td><td>O(1) by index</td><td>O(n) middle</td><td>fixed/growable ordered lists</td></tr>
+    <tr><td>Stack</td><td>top only</td><td>O(1) push/pop</td><td>undo, parsing, DFS, matching parens</td></tr>
+    <tr><td>Queue</td><td>front only</td><td>O(1) enqueue/dequeue</td><td>BFS, scheduling</td></tr>
+    <tr><td>Linked List</td><td>O(n) by position</td><td>O(1) at known node</td><td>frequent inserts/removals</td></tr>
+    <tr><td>BST</td><td>O(log n) avg</td><td>O(log n) avg</td><td>ordered data, range queries</td></tr>
+    <tr><td>AVL / Red-Black</td><td>O(log n) guaranteed</td><td>O(log n) guaranteed</td><td>self-balancing BST</td></tr>
+    <tr><td>Heap / PQ</td><td>O(1) peek min/max</td><td>O(log n)</td><td>priority scheduling, Dijkstra</td></tr>
+    <tr><td>Hash Table</td><td>O(1) avg</td><td>O(1) avg</td><td>fast lookup by key</td></tr>
+    <tr><td>Graph</td><td>—</td><td>—</td><td>networks, relationships</td></tr>
+    <tr><td>Trie</td><td>O(word length)</td><td>O(word length)</td><td>prefix search, autocomplete</td></tr>
+    <tr><td>DSU (Union-Find)</td><td>~O(α(n))</td><td>~O(α(n))</td><td>connectivity, Kruskal's MST</td></tr>
+    <tr><td>Segment Tree</td><td>O(log n) query</td><td>O(log n) update</td><td>range sum/min/max queries</td></tr>
+    <tr><td>Fenwick (BIT)</td><td>O(log n) query</td><td>O(log n) update</td><td>prefix sums, simpler than segment tree</td></tr>
+  </table>
+
+  <h3>Trees: BST vs. AVL vs. Red-Black</h3>
+  <ul class="points">
+    <li><b>BST</b>: left subtree &lt; node &lt; right subtree. Can degrade to O(n) if inserted in sorted order (becomes a line).</li>
+    <li><b>AVL Tree</b>: a self-balancing BST — after every insert/delete, rotations restore the invariant that subtree heights differ by at most 1.</li>
+    <li><b>Red-Black Tree</b>: a different self-balancing scheme using node "colors" and rotation rules; looser balance than AVL but cheaper rebalancing — Java's <code>TreeMap</code>/<code>TreeSet</code> use one internally.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">TrieNode.java</span><code><span class="kw">class</span> <span class="tp">TrieNode</span> {
+    <span class="tp">Map</span>&lt;<span class="tp">Character</span>, <span class="tp">TrieNode</span>&gt; children = <span class="kw">new</span> <span class="tp">HashMap</span>&lt;&gt;();
+    <span class="kw">boolean</span> isWordEnd = <span class="kw">false</span>;
+}
+<span class="kw">class</span> <span class="tp">Trie</span> {
+    <span class="tp">TrieNode</span> root = <span class="kw">new</span> <span class="tp">TrieNode</span>();
+    <span class="kw">void</span> insert(<span class="tp">String</span> word) {
+        <span class="tp">TrieNode</span> cur = root;
+        <span class="kw">for</span> (<span class="kw">char</span> ch : word.toCharArray())
+            cur = cur.children.computeIfAbsent(ch, k -&gt; <span class="kw">new</span> <span class="tp">TrieNode</span>());
+        cur.isWordEnd = <span class="kw">true</span>;
+    }
+    <span class="kw">boolean</span> search(<span class="tp">String</span> word) {
+        <span class="tp">TrieNode</span> cur = root;
+        <span class="kw">for</span> (<span class="kw">char</span> ch : word.toCharArray()) {
+            <span class="kw">if</span> (!cur.children.containsKey(ch)) <span class="kw">return</span> <span class="kw">false</span>;
+            cur = cur.children.get(ch);
+        }
+        <span class="kw">return</span> cur.isWordEnd;
+    }
+}
+</code></pre>
+
+  <pre class="code"><span class="tag">DisjointSetUnion.java</span><code><span class="kw">class</span> <span class="tp">DSU</span> {
+    <span class="kw">int</span>[] parent;
+    <span class="tp">DSU</span>(<span class="kw">int</span> n) { parent = <span class="kw">new</span> <span class="kw">int</span>[n]; <span class="kw">for</span> (<span class="kw">int</span> i=<span class="nm">0</span>;i&lt;n;i++) parent[i]=i; }
+    <span class="kw">int</span> find(<span class="kw">int</span> x) {
+        <span class="kw">if</span> (parent[x] != x) parent[x] = find(parent[x]); <span class="cm">// path compression</span>
+        <span class="kw">return</span> parent[x];
+    }
+    <span class="kw">void</span> union(<span class="kw">int</span> a, <span class="kw">int</span> b) { parent[find(a)] = find(b); }
+}
+<span class="cm">// Used for Kruskal's MST: union two nodes' sets when adding an edge that connects</span>
+<span class="cm">// two different components; find() tells you if two nodes are already connected.</span>
+</code></pre>
+</section>
+
+<section class="topic" id="sortsearch">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">DSA / <b>SortsSearches.java</b></span></div>
+  <h2><span class="idx">23</span>Sorts &amp; Searches</h2>
+  <p class="lede">Selection, Insertion, Merge, Quick, Radix, and Bubble sort; Sequential and Binary search — <i>"same canonicals as AP,"</i> meaning trace them exactly like the AP CS A reference implementations.</p>
+
+  <table class="tt">
+    <tr><th>Sort</th><th>Best</th><th>Average</th><th>Worst</th><th>Stable?</th></tr>
+    <tr><td>Bubble</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>Yes</td></tr>
+    <tr><td>Selection</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>No</td></tr>
+    <tr><td>Insertion</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>Yes</td></tr>
+    <tr><td>Merge Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>Yes</td></tr>
+    <tr><td>Quicksort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>No</td></tr>
+    <tr><td>Radix</td><td>O(nk)</td><td>O(nk)</td><td>O(nk)</td><td>Yes</td></tr>
+  </table>
+
+  <ul class="points">
+    <li><b>Selection sort</b>: repeatedly find the minimum of the unsorted remainder and swap it to the front.</li>
+    <li><b>Insertion sort</b>: build a sorted prefix one element at a time, shifting larger elements right.</li>
+    <li><b>Merge sort</b>: divide in half recursively, sort each half, then merge two sorted halves.</li>
+    <li><b>Quicksort</b>: pick a pivot, partition into less-than/greater-than, recurse on each side.</li>
+    <li><b>Radix sort</b>: sorts integers digit-by-digit (least significant first), using counting sort as a subroutine — no comparisons at all.</li>
+    <li><b>Binary search</b> requires the data to already be <b>sorted</b>; runs in O(log n) by halving the search space each step.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">Sorts.java</span><code><span class="cm">// Insertion sort -- trace this by hand, it's the most common written-test trace</span>
+<span class="kw">static</span> <span class="kw">void</span> insertionSort(<span class="kw">int</span>[] a) {
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nm">1</span>; i &lt; a.length; i++) {
+        <span class="kw">int</span> key = a[i], j = i - <span class="nm">1</span>;
+        <span class="kw">while</span> (j &gt;= <span class="nm">0</span> &amp;&amp; a[j] &gt; key) {
+            a[j+<span class="nm">1</span>] = a[j];
+            j--;
+        }
+        a[j+<span class="nm">1</span>] = key;
+    }
+}
+<span class="cm">// [5, 2, 4, 1] step by step:</span>
+<span class="cm">// i=1: key=2 -> [2,5,4,1]   i=2: key=4 -> [2,4,5,1]   i=3: key=1 -> [1,2,4,5]</span>
+
+<span class="kw">static</span> <span class="kw">int</span> binarySearch(<span class="kw">int</span>[] a, <span class="kw">int</span> target) {
+    <span class="kw">int</span> lo = <span class="nm">0</span>, hi = a.length - <span class="nm">1</span>;
+    <span class="kw">while</span> (lo &lt;= hi) {
+        <span class="kw">int</span> mid = (lo + hi) / <span class="nm">2</span>;
+        <span class="kw">if</span> (a[mid] == target) <span class="kw">return</span> mid;
+        <span class="kw">else</span> <span class="kw">if</span> (a[mid] &lt; target) lo = mid + <span class="nm">1</span>;
+        <span class="kw">else</span> hi = mid - <span class="nm">1</span>;
+    }
+    <span class="kw">return</span> -<span class="nm">1</span>;  <span class="cm">// not found</span>
+}
+</code></pre>
+</section>
+
+<section class="topic" id="recursion">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">DSA / <b>Recursion.java</b></span></div>
+  <h2><span class="idx">24</span>Recursion &amp; Dynamic Programming</h2>
+  <p class="lede">Recursion: a method that calls itself on a smaller subproblem until a base case is reached. Dynamic Programming (DP) speeds up recursion by caching overlapping subproblem answers.</p>
+  <div class="callout"><b>Contest note:</b> per the official topic list, DP is tested only in the <b>programming</b> portion, not the written tests — but recursion itself (trace/output questions) appears on both.</div>
+
+  <ul class="points">
+    <li>Every recursive method needs a <b>base case</b> (stops the recursion) and a <b>recursive case</b> that moves toward it.</li>
+    <li><b>Memoization</b> (top-down DP): cache results of recursive calls (e.g. in a HashMap or array) so repeated subproblems aren't recomputed.</li>
+    <li><b>Tabulation</b> (bottom-up DP): build a table of solutions iteratively from the smallest subproblem up.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">Recursion.java</span><code><span class="cm">// Plain recursive Fibonacci -- exponential time, recomputes fib(2) many times</span>
+<span class="kw">static</span> <span class="kw">long</span> fib(<span class="kw">int</span> n) {
+    <span class="kw">if</span> (n &lt;= <span class="nm">1</span>) <span class="kw">return</span> n;              <span class="cm">// base case</span>
+    <span class="kw">return</span> fib(n - <span class="nm">1</span>) + fib(n - <span class="nm">2</span>);   <span class="cm">// recursive case</span>
+}
+
+<span class="cm">// Memoized version -- each n computed once</span>
+<span class="kw">static</span> <span class="tp">Map</span>&lt;<span class="tp">Integer</span>, <span class="tp">Long</span>&gt; cache = <span class="kw">new</span> <span class="tp">HashMap</span>&lt;&gt;();
+<span class="kw">static</span> <span class="kw">long</span> fibMemo(<span class="kw">int</span> n) {
+    <span class="kw">if</span> (n &lt;= <span class="nm">1</span>) <span class="kw">return</span> n;
+    <span class="kw">if</span> (cache.containsKey(n)) <span class="kw">return</span> cache.get(n);
+    <span class="kw">long</span> result = fibMemo(n - <span class="nm">1</span>) + fibMemo(n - <span class="nm">2</span>);
+    cache.put(n, result);
+    <span class="kw">return</span> result;
+}
+
+<span class="cm">// Bottom-up tabulation -- iterative, O(n) time, O(n) space</span>
+<span class="kw">static</span> <span class="kw">long</span> fibTable(<span class="kw">int</span> n) {
+    <span class="kw">long</span>[] dp = <span class="kw">new</span> <span class="kw">long</span>[n + <span class="nm">1</span>];
+    dp[<span class="nm">0</span>] = <span class="nm">0</span>; <span class="kw">if</span> (n &gt; <span class="nm">0</span>) dp[<span class="nm">1</span>] = <span class="nm">1</span>;
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nm">2</span>; i &lt;= n; i++) dp[i] = dp[i-<span class="nm">1</span>] + dp[i-<span class="nm">2</span>];
+    <span class="kw">return</span> dp[n];
+}
+</code></pre>
+</section>
+
+<section class="topic" id="greedy">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">DSA / <b>Greedy.java</b></span></div>
+  <h2><span class="idx">25</span>Greedy Algorithms</h2>
+  <p class="lede">A greedy algorithm makes the <b>locally best choice</b> at each step, hoping it leads to a global optimum — it works for some problems (activity selection) but not all (0/1 knapsack needs DP, not greedy).</p>
+
+  <ul class="points">
+    <li><b>Activity selection</b>: sort by finish time, greedily pick the next activity that starts after the last one picked ends.</li>
+    <li><b>Fractional knapsack</b>: sort by value/weight ratio, take as much of the highest-ratio item as fits — greedy works here because items are divisible (unlike 0/1 knapsack).</li>
+    <li><b>Huffman coding</b>: repeatedly merge the two lowest-frequency nodes into a new tree node until one tree remains — produces optimal prefix-free binary codes.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">ActivitySelection.java</span><code><span class="cm">// activities as {start, finish} pairs, already sorted by finish time</span>
+<span class="kw">static</span> <span class="kw">int</span> selectActivities(<span class="kw">int</span>[][] activities) {
+    <span class="kw">int</span> count = <span class="nm">1</span>;
+    <span class="kw">int</span> lastFinish = activities[<span class="nm">0</span>][<span class="nm">1</span>];
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nm">1</span>; i &lt; activities.length; i++) {
+        <span class="kw">if</span> (activities[i][<span class="nm">0</span>] &gt;= lastFinish) {   <span class="cm">// starts after (or when) the last one ends</span>
+            count++;
+            lastFinish = activities[i][<span class="nm">1</span>];
+        }
+    }
+    <span class="kw">return</span> count;
+}
+</code></pre>
+</section>
+
+<section class="topic" id="graphs">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">DSA / <b>GraphAlgorithms.java</b></span></div>
+  <h2><span class="idx">26</span>Graph Algorithms</h2>
+  <p class="lede">BFS, DFS, Dijkstra's shortest path, Kruskal's and Prim's minimum spanning tree, topological sorting, and cycle detection.</p>
+
+  <table class="tt">
+    <tr><th>Algorithm</th><th>Purpose</th><th>Structure used</th></tr>
+    <tr><td>BFS</td><td>shortest path (unweighted), level order</td><td>Queue</td></tr>
+    <tr><td>DFS</td><td>reachability, cycle detection, topological sort</td><td>Stack / recursion</td></tr>
+    <tr><td>Dijkstra's</td><td>shortest path (weighted, non-negative)</td><td>PriorityQueue</td></tr>
+    <tr><td>Kruskal's</td><td>minimum spanning tree</td><td>edge sort + DSU</td></tr>
+    <tr><td>Prim's</td><td>minimum spanning tree</td><td>PriorityQueue, grows one tree</td></tr>
+    <tr><td>Topological sort</td><td>ordering with dependency constraints</td><td>DFS or in-degree queue</td></tr>
+  </table>
+
+  <pre class="code"><span class="tag">BFS.java</span><code><span class="kw">static</span> <span class="kw">void</span> bfs(<span class="tp">Map</span>&lt;<span class="tp">Integer</span>, <span class="tp">List</span>&lt;<span class="tp">Integer</span>&gt;&gt; graph, <span class="kw">int</span> start) {
+    <span class="tp">Set</span>&lt;<span class="tp">Integer</span>&gt; visited = <span class="kw">new</span> <span class="tp">HashSet</span>&lt;&gt;();
+    <span class="tp">Queue</span>&lt;<span class="tp">Integer</span>&gt; queue = <span class="kw">new</span> <span class="tp">LinkedList</span>&lt;&gt;();
+    queue.add(start); visited.add(start);
+
+    <span class="kw">while</span> (!queue.isEmpty()) {
+        <span class="kw">int</span> node = queue.poll();
+        <span class="kw">System</span>.out.println(<span class="str">"Visit: "</span> + node);
+        <span class="kw">for</span> (<span class="kw">int</span> next : graph.getOrDefault(node, <span class="tp">List</span>.of())) {
+            <span class="kw">if</span> (!visited.contains(next)) {
+                visited.add(next);
+                queue.add(next);
+            }
+        }
+    }
+}
+</code></pre>
+
+  <pre class="code"><span class="tag">Dijkstra.java</span><code><span class="kw">static</span> <span class="kw">int</span>[] dijkstra(<span class="kw">int</span> n, <span class="tp">List</span>&lt;<span class="kw">int</span>[]&gt;[] adj, <span class="kw">int</span> src) {
+    <span class="kw">int</span>[] dist = <span class="kw">new</span> <span class="kw">int</span>[n];
+    <span class="kw">Arrays</span>.fill(dist, <span class="tp">Integer</span>.MAX_VALUE);
+    dist[src] = <span class="nm">0</span>;
+    <span class="tp">PriorityQueue</span>&lt;<span class="kw">int</span>[]&gt; pq = <span class="kw">new</span> <span class="tp">PriorityQueue</span>&lt;&gt;((x,y) -&gt; x[<span class="nm">1</span>] - y[<span class="nm">1</span>]); <span class="cm">// {node, dist}</span>
+    pq.add(<span class="kw">new</span> <span class="kw">int</span>[]{src, <span class="nm">0</span>});
+    <span class="kw">while</span> (!pq.isEmpty()) {
+        <span class="kw">int</span>[] cur = pq.poll();
+        <span class="kw">int</span> u = cur[<span class="nm">0</span>], d = cur[<span class="nm">1</span>];
+        <span class="kw">if</span> (d &gt; dist[u]) <span class="kw">continue</span>;             <span class="cm">// stale entry, skip</span>
+        <span class="kw">for</span> (<span class="kw">int</span>[] edge : adj[u]) {           <span class="cm">// edge = {neighbor, weight}</span>
+            <span class="kw">int</span> nd = d + edge[<span class="nm">1</span>];
+            <span class="kw">if</span> (nd &lt; dist[edge[<span class="nm">0</span>]]) {
+                dist[edge[<span class="nm">0</span>]] = nd;
+                pq.add(<span class="kw">new</span> <span class="kw">int</span>[]{edge[<span class="nm">0</span>], nd});
+            }
+        }
+    }
+    <span class="kw">return</span> dist;
+}
+</code></pre>
+  <div class="callout">Cycle detection: in an <b>undirected</b> graph, a visited neighbor that isn't the immediate parent means a cycle. In a <b>directed</b> graph, track nodes on the current DFS recursion stack — revisiting one of those means a cycle.</div>
+</section>
+
+<section class="topic" id="compgeo">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">DSA / <b>CompGeo.java</b></span></div>
+  <h2><span class="idx">27</span>Computational Geometry</h2>
+  <p class="lede">Algorithms on geometric data: convex hull, line intersection detection, and closest pair of points.</p>
+
+  <ul class="points">
+    <li><b>Convex hull</b>: the smallest convex polygon enclosing a set of points (e.g. via Graham scan or gift wrapping) — think of stretching a rubber band around all the points.</li>
+    <li><b>Line intersection detection</b>: usually solved with the <b>orientation</b> (cross-product sign) test — two segments intersect if their endpoints straddle each other's lines.</li>
+    <li><b>Closest pair of points</b>: naive is O(n²) checking all pairs; a divide-and-conquer approach achieves O(n log n).</li>
+  </ul>
+
+  <pre class="code"><span class="tag">Orientation.java</span><code><span class="cm">// Cross product sign tells you the turn direction: >0 counter-clockwise, <0 clockwise, 0 collinear</span>
+<span class="kw">static</span> <span class="kw">int</span> orientation(<span class="kw">int</span>[] p, <span class="kw">int</span>[] q, <span class="kw">int</span>[] r) {
+    <span class="kw">int</span> val = (q[<span class="nm">1</span>]-p[<span class="nm">1</span>])*(r[<span class="nm">0</span>]-q[<span class="nm">0</span>]) - (q[<span class="nm">0</span>]-p[<span class="nm">0</span>])*(r[<span class="nm">1</span>]-q[<span class="nm">1</span>]);
+    <span class="kw">if</span> (val == <span class="nm">0</span>) <span class="kw">return</span> <span class="nm">0</span>;
+    <span class="kw">return</span> (val &gt; <span class="nm">0</span>) ? <span class="nm">1</span> : <span class="nm">2</span>;  <span class="cm">// 1 = clockwise, 2 = counter-clockwise</span>
+}
+
+<span class="kw">static</span> <span class="kw">double</span> closestPairBruteForce(<span class="kw">int</span>[][] pts) {
+    <span class="kw">double</span> best = <span class="tp">Double</span>.MAX_VALUE;
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nm">0</span>; i &lt; pts.length; i++)
+        <span class="kw">for</span> (<span class="kw">int</span> j = i+<span class="nm">1</span>; j &lt; pts.length; j++) {
+            <span class="kw">double</span> dx = pts[i][<span class="nm">0</span>]-pts[j][<span class="nm">0</span>], dy = pts[i][<span class="nm">1</span>]-pts[j][<span class="nm">1</span>];
+            best = <span class="kw">Math</span>.min(best, <span class="kw">Math</span>.sqrt(dx*dx + dy*dy));
+        }
+    <span class="kw">return</span> best;
+}
+</code></pre>
+</section>
+
+<section class="topic" id="probabilistic">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">DSA / <b>Probabilistic.java</b></span></div>
+  <h2><span class="idx">28</span>Probabilistic Algorithms</h2>
+  <p class="lede">Algorithms that use <b>randomness</b> to get a fast expected-case answer or an approximation, rather than a deterministic guarantee.</p>
+
+  <ul class="points">
+    <li><b>Monte Carlo estimate of π</b>: randomly throw points in a unit square, count the fraction landing inside the inscribed circle — that fraction × 4 approximates π.</li>
+    <li><b>Randomized quicksort</b>: pick the pivot randomly instead of always the first/last element, avoiding worst-case O(n²) on already-sorted input with high probability.</li>
+    <li><b>Reservoir sampling</b>: pick a random sample of k items from a stream of unknown length, using O(k) memory, by probabilistically swapping in each new item.</li>
+    <li><b>Floyd's cycle detection</b> ("tortoise and hare"): two pointers move at different speeds through a sequence/linked list; if they ever meet, a cycle exists.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">MonteCarloPi.java</span><code><span class="kw">static</span> <span class="kw">double</span> estimatePi(<span class="kw">int</span> trials) {
+    <span class="tp">Random</span> rand = <span class="kw">new</span> <span class="tp">Random</span>();
+    <span class="kw">int</span> inside = <span class="nm">0</span>;
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nm">0</span>; i &lt; trials; i++) {
+        <span class="kw">double</span> x = rand.nextDouble(), y = rand.nextDouble();  <span class="cm">// [0,1)</span>
+        <span class="kw">if</span> (x*x + y*y &lt;= <span class="nm">1.0</span>) inside++;
+    }
+    <span class="kw">return</span> <span class="nm">4.0</span> * inside / trials;
+}
+</code></pre>
+
+  <pre class="code"><span class="tag">FloydsCycle.java</span><code><span class="kw">static</span> <span class="kw">boolean</span> hasCycle(<span class="tp">ListNode</span> head) {
+    <span class="tp">ListNode</span> slow = head, fast = head;
+    <span class="kw">while</span> (fast != <span class="kw">null</span> &amp;&amp; fast.next != <span class="kw">null</span>) {
+        slow = slow.next;            <span class="cm">// tortoise: 1 step</span>
+        fast = fast.next.next;       <span class="cm">// hare: 2 steps</span>
+        <span class="kw">if</span> (slow == fast) <span class="kw">return</span> <span class="kw">true</span>;  <span class="cm">// they met -> cycle exists</span>
+    }
+    <span class="kw">return</span> <span class="kw">false</span>;
+}
+</code></pre>
+</section>
+
+<section class="topic" id="bigo">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">DSA / <b>BigO.java</b></span></div>
+  <h2><span class="idx">29</span>Analysis of Algorithms &amp; Big-O Notation</h2>
+  <p class="lede">Comparing running times informally, counting exact statement executions, and classifying growth rate with Big-O — plus best/worst/average case distinctions.</p>
+
+  <table class="tt">
+    <tr><th>Notation</th><th>Name</th><th>Example</th></tr>
+    <tr><td>O(1)</td><td>constant</td><td>array index access</td></tr>
+    <tr><td>O(log n)</td><td>logarithmic</td><td>binary search</td></tr>
+    <tr><td>O(n)</td><td>linear</td><td>single loop over n items</td></tr>
+    <tr><td>O(n log n)</td><td>linearithmic</td><td>merge sort, quicksort avg</td></tr>
+    <tr><td>O(n²)</td><td>quadratic</td><td>nested loop, bubble sort</td></tr>
+    <tr><td>O(2ⁿ)</td><td>exponential</td><td>naive recursive Fibonacci</td></tr>
+  </table>
+
+  <ul class="points">
+    <li><b>Best case</b>: the fewest operations possible for any input of size n (e.g. insertion sort on already-sorted data: O(n)).</li>
+    <li><b>Worst case</b>: the most operations possible (insertion sort on reverse-sorted data: O(n²)) — this is what Big-O notation usually reports.</li>
+    <li><b>Average case</b>: expected operations over random inputs — often requires probabilistic reasoning.</li>
+    <li>To count statement executions exactly: identify the loop bounds precisely and sum, e.g. a nested loop where the inner bound depends on the outer index (like <code>j &lt; i</code>) sums to a triangular number, <code>n(n-1)/2</code>, not <code>n²</code>.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">CountStatements.java</span><code><span class="kw">int</span> count = <span class="nm">0</span>;
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="nm">0</span>; i &lt; n; i++)
+    <span class="kw">for</span> (<span class="kw">int</span> j = i + <span class="nm">1</span>; j &lt; n; j++)
+        count++;
+<span class="cm">// Total executions of count++ = (n-1) + (n-2) + ... + 1 + 0 = n(n-1)/2 -> O(n^2)</span>
+<span class="cm">// This is the exact statement-count question style the written test asks.</span>
+</code></pre>
+</section>
+
+<section class="topic" id="baseconv">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">Theory / <b>BaseConversion.md</b></span></div>
+  <h2><span class="idx">30</span>Base Conversions &amp; Arithmetic</h2>
+  <p class="lede">Converting numbers between base 10, base 2 (binary), base 8 (octal), and base 16 (hex), plus doing arithmetic directly in another base.</p>
+
+  <ul class="points">
+    <li><b>Base 10 → Base 2</b>: repeatedly divide by 2, record remainders, read them bottom-to-top.</li>
+    <li><b>Base 2 → Base 10</b>: multiply each bit by its positional power of 2 and sum.</li>
+    <li><b>Hex/octal shortcuts</b>: each hex digit = exactly 4 binary bits; each octal digit = exactly 3 binary bits — convert digit-by-digit instead of through decimal.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">BaseConversion trace</span><code>Convert 45 (base 10) to binary:
+  45 / 2 = 22 remainder 1
+  22 / 2 = 11 remainder 0
+  11 / 2 =  5 remainder 1
+   5 / 2 =  2 remainder 1
+   2 / 2 =  1 remainder 0
+   1 / 2 =  0 remainder 1
+  Read remainders bottom-to-top: 101101
+
+Convert 101101 (base 2) to decimal:
+  1*32 + 0*16 + 1*8 + 1*4 + 0*2 + 1*1 = 32+8+4+1 = 45
+
+Hex shortcut: 0x2F -> 2=0010, F=1111 -> binary 00101111 = 45
+</code></pre>
+</section>
+
+<section class="topic" id="twoscomp">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">Theory / <b>TwosComplement.md</b></span></div>
+  <h2><span class="idx">31</span>Two's Complement (8-bit Signed Integers)</h2>
+  <p class="lede">The standard way computers represent negative integers — the topic list specifically calls out <b>8-bit</b> two's complement conversion both directions.</p>
+
+  <ul class="points">
+    <li><b>To negate a number in two's complement</b>: flip every bit (one's complement), then add 1.</li>
+    <li><b>To convert an 8-bit two's complement pattern back to decimal</b>: if the leftmost (sign) bit is 0, read normally; if it's 1, the number is negative — flip all bits, add 1, and that magnitude is negative.</li>
+    <li>8-bit range: <b>-128 to 127</b>. The most negative number (<code>10000000</code> = -128) has no positive counterpart in the same width.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">TwosComplement trace</span><code>Represent -5 in 8-bit two's complement:
+  1. Write +5 in binary:      0000 0101
+  2. Flip all bits:           1111 1010
+  3. Add 1:                   1111 1011   <- this is -5
+
+Convert 1111 1011 back to decimal (sign bit is 1, so it's negative):
+  1. Flip all bits:           0000 0100
+  2. Add 1:                   0000 0101  = 5
+  3. Since sign bit was 1, the value is -5
+</code></pre>
+  <div class="callout"><b>Fast shortcut:</b> in two's complement, the leftmost bit has a <i>negative</i> place value. For 8 bits: value = -128·b7 + 64·b6 + 32·b5 + ... + 1·b0. Plugging <code>11111011</code> in: -128+64+32+16+8+0+2+1 = -5. Same answer, one step.</div>
+</section>
+
+<section class="topic" id="boolsimplify">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">Theory / <b>BooleanSimplification.md</b></span></div>
+  <h2><span class="idx">32</span>Boolean Simplification</h2>
+  <p class="lede">Simplifying expressions like <code>A*B + A'*B + A*B'</code> using truth tables and named Boolean identities — generic notation uses <code>*</code> for AND, <code>+</code> for OR, and a bar/prime for NOT.</p>
+
+  <h3>Core identities</h3>
+  <table class="tt">
+    <tr><th>Identity</th><th>Rule</th></tr>
+    <tr><td>Identity</td><td>A+0=A, A*1=A</td></tr>
+    <tr><td>Null</td><td>A+1=1, A*0=0</td></tr>
+    <tr><td>Idempotent</td><td>A+A=A, A*A=A</td></tr>
+    <tr><td>Complement</td><td>A+A'=1, A*A'=0</td></tr>
+    <tr><td>Double negation</td><td>(A')' = A</td></tr>
+    <tr><td>De Morgan's</td><td>(A+B)' = A'*B', (A*B)' = A'+B'</td></tr>
+    <tr><td>Distributive</td><td>A*(B+C) = A*B + A*C</td></tr>
+    <tr><td>Absorption</td><td>A + A*B = A</td></tr>
+  </table>
+
+  <pre class="code"><span class="tag">BooleanSimplification.md</span><code>Simplify: A*B + A*B' + A'*B
+
+Step 1 (Distributive on first two terms): A*(B + B')
+Step 2 (Complement: B + B' = 1):          A*1
+Step 3 (Identity: A*1 = A):                A
+So: A + A'*B  (combine with third term)
+Step 4 (Absorption-style: A + A'*B = A + B, a known derived identity)
+Result: A + B
+</code></pre>
+  <p>Truth tables verify simplifications exhaustively — build one row per input combination and confirm the original and simplified expressions match on every row.</p>
+</section>
+
+<section class="topic" id="polish">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">Theory / <b>PolishNotation.md</b></span></div>
+  <h2><span class="idx">33</span>Polish Notation</h2>
+  <p class="lede">Three ways to write an expression without ambiguity about precedence: <b>infix</b> (normal, <code>A + B</code>), <b>prefix</b>/Polish (<code>+ A B</code>), and <b>postfix</b>/Reverse Polish (<code>A B +</code>).</p>
+
+  <ul class="points">
+    <li><b>Postfix evaluation</b> uses a stack: push operands; on an operator, pop two operands, apply the operator, push the result back.</li>
+    <li><b>Infix → postfix</b> conversion (conceptually, via the shunting-yard idea): operators wait on a stack until an operator of lower-or-equal precedence appears or a closing parenthesis is hit.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">PostfixEvaluation.md</span><code>Evaluate postfix: 3 4 + 2 *
+
+Read left to right, using a stack:
+  3       -> push 3            stack: [3]
+  4       -> push 4            stack: [3, 4]
+  +       -> pop 4, pop 3, compute 3+4=7, push 7   stack: [7]
+  2       -> push 2            stack: [7, 2]
+  *       -> pop 2, pop 7, compute 7*2=14, push 14 stack: [14]
+Result: 14
+
+Infix equivalent:  (3 + 4) * 2  = 14
+Prefix equivalent: * + 3 4 2
+</code></pre>
+</section>
+
+<section class="topic" id="fsm">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">Theory / <b>FiniteStateMachines.md</b></span></div>
+  <h2><span class="idx">34</span>Finite State Machines</h2>
+  <p class="lede">A model of computation with a finite set of <b>states</b>, <b>transitions</b> triggered by input symbols, a <b>start state</b>, and one or more <b>accepting (final) states</b>.</p>
+
+  <ul class="points">
+    <li>A <b>DFA</b> (deterministic finite automaton) has exactly one transition per state per input symbol.</li>
+    <li>To trace one: start in the start state, follow each input symbol's transition in sequence, then check whether you land in an accepting state.</li>
+    <li>FSMs recognize <b>regular languages</b> — anything expressible with regular expressions can be built as a DFA.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">FSM: accepts binary strings ending in "01"</span><code>States: q0 (start), q1, q2 (accepting)
+Transitions:
+  q0 --0--> q1      q0 --1--> q0
+  q1 --0--> q1      q1 --1--> q2
+  q2 --0--> q1      q2 --1--> q0
+
+Trace input "1101":
+  start: q0
+  read 1 -> q0
+  read 1 -> q0
+  read 0 -> q1
+  read 1 -> q2   <- accepting state, string ACCEPTED
+</code></pre>
+</section>
+
+<section class="topic" id="grammars">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">Theory / <b>LanguagesGrammars.md</b></span></div>
+  <h2><span class="idx">35</span>Languages &amp; Grammars</h2>
+  <p class="lede">Formal grammars describe the valid sentences of a language using production rules; <b>BNF</b> (Backus-Naur Form) is the standard notation, and languages are classified by how powerful a grammar/machine is needed to recognize them (the Chomsky hierarchy).</p>
+
+  <ul class="points">
+    <li>A grammar consists of <b>non-terminals</b> (placeholders, e.g. <code>&lt;expr&gt;</code>), <b>terminals</b> (actual symbols), and <b>production rules</b> (<code>&lt;expr&gt; ::= &lt;expr&gt; "+" &lt;term&gt; | &lt;term&gt;</code>).</li>
+    <li><b>Chomsky hierarchy</b> (increasing power): Regular → Context-Free → Context-Sensitive → Recursively Enumerable. Each level's languages are a strict subset of the next.</li>
+    <li>Regular languages are recognized by finite automata (see FSMs above); context-free languages need a stack (pushdown automaton) — this is why matching nested parentheses needs more than a simple FSM.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">Simple BNF grammar for arithmetic expressions</span><code>&lt;expr&gt;   ::= &lt;term&gt; "+" &lt;expr&gt; | &lt;term&gt;
+&lt;term&gt;   ::= &lt;factor&gt; "*" &lt;term&gt; | &lt;factor&gt;
+&lt;factor&gt; ::= "(" &lt;expr&gt; ")" | &lt;number&gt;
+&lt;number&gt; ::= digit+
+
+<span class="cm">// This grammar generates strings like "3+4*2" or "(1+2)*3"</span>
+<span class="cm">// but NOT "3++4" or "*3+4" -- those don't match any production</span>
+</code></pre>
+</section>
+
+<section class="topic" id="patterns">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">Design / <b>Patterns.java</b></span></div>
+  <h2><span class="idx">36</span>Design Patterns</h2>
+  <p class="lede">Reusable solutions to common OOP design problems. The topic list names <b>Singleton</b>, <b>Factory</b>, and <b>Strategy</b> as examples.</p>
+
+  <ul class="points">
+    <li><b>Singleton</b>: guarantees a class has exactly one instance, accessed through a static method — used for shared resources like a config or logger.</li>
+    <li><b>Factory</b>: a method that creates and returns objects of a related family without the caller needing to know the exact concrete class.</li>
+    <li><b>Strategy</b>: encapsulates interchangeable algorithms/behaviors behind a common interface, so the behavior can be swapped at runtime.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">Singleton.java</span><code><span class="kw">class</span> <span class="tp">Config</span> {
+    <span class="kw">private</span> <span class="kw">static</span> <span class="tp">Config</span> instance;
+    <span class="kw">private</span> <span class="tp">Config</span>() {}                     <span class="cm">// private constructor -- can't "new" it from outside</span>
+    <span class="kw">public</span> <span class="kw">static</span> <span class="tp">Config</span> getInstance() {
+        <span class="kw">if</span> (instance == <span class="kw">null</span>) instance = <span class="kw">new</span> <span class="tp">Config</span>();
+        <span class="kw">return</span> instance;               <span class="cm">// always the same object after first call</span>
+    }
+}
+</code></pre>
+
+  <pre class="code"><span class="tag">Strategy.java</span><code><span class="kw">interface</span> <span class="tp">SortStrategy</span> { <span class="kw">void</span> sort(<span class="kw">int</span>[] arr); }
+
+<span class="kw">class</span> <span class="tp">Sorter</span> {
+    <span class="kw">private</span> <span class="tp">SortStrategy</span> strategy;
+    <span class="tp">Sorter</span>(<span class="tp">SortStrategy</span> s) { strategy = s; }
+    <span class="kw">void</span> sort(<span class="kw">int</span>[] arr) { strategy.sort(arr); }  <span class="cm">// delegates -- behavior swappable at runtime</span>
+}
+<span class="cm">// new Sorter(arr -> Arrays.sort(arr)).sort(myArray);  -- swap the lambda to change algorithm</span>
+</code></pre>
+</section>
+
+<section class="topic" id="threading">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">Design / <b>Threading.java</b></span></div>
+  <h2><span class="idx">37</span>Multithreading &amp; Concurrency Basics</h2>
+  <p class="lede">Running multiple sequences of instructions (threads) that can execute concurrently — the topic list expects <b>basics</b>: creating threads and recognizing race conditions.</p>
+
+  <ul class="points">
+    <li>Create a thread by extending <code>Thread</code> and overriding <code>run()</code>, or by implementing <code>Runnable</code> and passing it to a <code>Thread</code>.</li>
+    <li><code>.start()</code> begins concurrent execution; <code>.join()</code> makes the calling thread wait for it to finish.</li>
+    <li>A <b>race condition</b> happens when two threads read/modify shared data at the same time without coordination, producing unpredictable results.</li>
+    <li><code>synchronized</code> restricts a block/method to one thread at a time, preventing races on shared state.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">Threading.java</span><code><span class="kw">class</span> <span class="tp">Counter</span> <span class="kw">implements</span> <span class="tp">Runnable</span> {
+    <span class="kw">int</span> count = <span class="nm">0</span>;
+    <span class="fn">public</span> <span class="kw">synchronized</span> <span class="kw">void</span> increment() { count++; }  <span class="cm">// one thread at a time</span>
+    <span class="fn">public</span> <span class="kw">void</span> run() {
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nm">0</span>; i &lt; <span class="nm">1000</span>; i++) increment();
+    }
+}
+<span class="tp">Counter</span> c = <span class="kw">new</span> <span class="tp">Counter</span>();
+<span class="tp">Thread</span> t1 = <span class="kw">new</span> <span class="tp">Thread</span>(c), t2 = <span class="kw">new</span> <span class="tp">Thread</span>(c);
+t1.start(); t2.start();
+t1.join(); t2.join();               <span class="cm">// wait for both to finish</span>
+<span class="kw">System</span>.out.println(c.count);   <span class="cm">// reliably 2000, thanks to synchronized</span>
+</code></pre>
+</section>
+
+<section class="topic" id="functional">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">Design / <b>FunctionalStyle.java</b></span></div>
+  <h2><span class="idx">38</span>Functional Programming Features in Java</h2>
+  <p class="lede">Java isn't a purely functional language, but it borrows key features: lambdas (section 21), the <b>Stream API</b> for declarative data processing, and immutability idioms.</p>
+
+  <ul class="points">
+    <li><b>Streams</b>: a pipeline of operations (<code>filter</code>, <code>map</code>, <code>reduce</code>, <code>collect</code>) over a collection, described declaratively rather than with explicit loops.</li>
+    <li>Streams are typically <b>lazy</b> — intermediate operations (filter, map) don't run until a terminal operation (collect, forEach, count) triggers the pipeline.</li>
+    <li>Favoring immutable data (final fields, no setters) avoids the shared-mutable-state bugs that plague concurrent code.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">Streams.java</span><code><span class="tp">List</span>&lt;<span class="tp">Integer</span>&gt; nums = <span class="tp">List</span>.of(<span class="nm">1</span>,<span class="nm">2</span>,<span class="nm">3</span>,<span class="nm">4</span>,<span class="nm">5</span>,<span class="nm">6</span>);
+
+<span class="kw">int</span> sumOfSquaresOfEvens = nums.stream()
+    .filter(n -&gt; n % <span class="nm">2</span> == <span class="nm">0</span>)     <span class="cm">// keep evens: 2, 4, 6</span>
+    .map(n -&gt; n * n)             <span class="cm">// square them: 4, 16, 36</span>
+    .reduce(<span class="nm">0</span>, Integer::sum);  <span class="cm">// sum: 56</span>
+
+<span class="kw">System</span>.out.println(sumOfSquaresOfEvens);  <span class="cm">// 56</span>
+
+<span class="tp">List</span>&lt;<span class="tp">String</span>&gt; names = <span class="tp">List</span>.of(<span class="str">"Amy"</span>,<span class="str">"Bo"</span>,<span class="str">"Cara"</span>);
+<span class="tp">List</span>&lt;<span class="tp">String</span>&gt; upper = names.stream()
+    .map(<span class="tp">String</span>::toUpperCase)
+    .collect(Collectors.toList());   <span class="cm">// ["AMY", "BO", "CARA"]</span>
+</code></pre>
+</section>
+
+<section class="topic" id="logic">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">Design / <b>DigitalElectronics.md</b></span></div>
+  <h2><span class="idx">39</span>Digital Electronics — Logic Gates</h2>
+  <p class="lede">Symbolic representation of Boolean expressions using physical logic gates: NOT, AND, OR, XOR, NAND, NOR, NXOR (XNOR).</p>
+
+  <table class="tt">
+    <tr><th>Gate</th><th>Symbol notation</th><th>Output is 1 when...</th></tr>
+    <tr><td>AND</td><td>A·B</td><td>both inputs are 1</td></tr>
+    <tr><td>OR</td><td>A+B</td><td>at least one input is 1</td></tr>
+    <tr><td>NOT</td><td>A'</td><td>input is 0 (inverter)</td></tr>
+    <tr><td>XOR</td><td>A⊕B</td><td>inputs differ</td></tr>
+    <tr><td>NAND</td><td>(A·B)'</td><td>NOT both 1 — false only when both are 1</td></tr>
+    <tr><td>NOR</td><td>(A+B)'</td><td>both inputs are 0</td></tr>
+    <tr><td>NXOR / XNOR</td><td>(A⊕B)'</td><td>inputs are the same</td></tr>
+  </table>
+
+  <ul class="points">
+    <li>NAND and NOR are called <b>universal gates</b> — either one alone can be combined to build every other gate (and thus any Boolean circuit).</li>
+    <li>Reading a gate diagram: trace signals left to right through each gate's truth table, exactly like evaluating a Boolean expression tree.</li>
+    <li>These map directly onto the Boolean simplification identities from section 32 — a NAND gate is literally De Morgan's law drawn as hardware.</li>
+  </ul>
+
+  <pre class="code"><span class="tag">Circuit: (A NAND B) feeding into a NOR with C</span><code>Expression: ((A · B)') + C)' ... wired as: NOR( NAND(A,B), C )
+
+Truth table (A, B, C -> output):
+A=0 B=0 C=0 -> NAND=1, NOR(1,0)=0
+A=1 B=1 C=0 -> NAND=0, NOR(0,0)=1
+A=1 B=1 C=1 -> NAND=0, NOR(0,1)=0
+</code></pre>
+</section>
+
+<section class="topic" id="format">
+  <div class="filebar"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="path">Contest / <b>Format.md</b></span></div>
+  <h2><span class="idx">40</span>Written Test Structure</h2>
+  <p class="lede">Knowing the shape of the test is worth points on its own — the first 15 questions follow a fixed, predictable order every year.</p>
+
+  <h3>The first 15 questions, in order</h3>
+  <ul class="points">
+    <li><b>1.</b> Number base concepts, arithmetic, conversion</li>
+    <li><b>2.</b> Simple literal math expression with mixed operations</li>
+    <li><b>3.</b> Simple output involving print/println/printf (<code>%d %f %s \" \\ \n</code>)</li>
+    <li><b>4.</b> String class methods</li>
+    <li><b>5.</b> Simple Boolean logic (AND, OR, XOR, NOT) — Java-based</li>
+    <li><b>6.</b> Math class methods (nothing advanced like trig yet)</li>
+    <li><b>7.</b> Simple variable expression with mixed operations</li>
+    <li><b>8.</b> Conditionals (if, if/else, switch — <b>not</b> ternary)</li>
+    <li><b>9.</b> Simple output loop</li>
+    <li><b>10.</b> 1D primitive array, basic concepts</li>
+    <li><b>11.</b> Input concepts — Scanner and File classes</li>
+    <li><b>12.</b> Accumulation loop — summation, product accumulation</li>
+    <li><b>13.</b> Order of operations (the full Java precedence spectrum, not just math)</li>
+    <li><b>14.</b> Java data type concepts — memory size, max/min limits, wraparound, <code>~</code> complement</li>
+    <li><b>15.</b> ArrayList — generics only</li>
+  </ul>
+
+  <div class="callout"><b>Last 2 questions:</b> #39 and #40 are always <b>free response</b>, each with one discrete answer — no multiple choice safety net there.</div>
+
+  <h3>Programming portion</h3>
+  <ul class="points">
+    <li>The <b>first program</b> in any packet only produces output — no file reading required.</li>
+    <li>The <b>second program</b> reads from a data file, but computation is minimal — it's testing that you can wire up file I/O correctly, not solve something hard.</li>
+    <li>Dynamic programming is testable <b>only</b> in the programming portion, never on the written test.</li>
+  </ul>
+
+  <div class="callout warn"><b>Study tip:</b> because questions 1–15 always arrive in the same order, you can pre-build a mental checklist and know exactly what kind of trap to expect before you even read the question.</div>
+</section>
+
+    </div>
+
+    <footer>
+      // Compiled from the official UIL Computer Science Java Topic List, 2025–2026 season.<br>
+      Not affiliated with UIL — a study companion built from the published topic list. Verify current rules at uiltexas.org.
+    </footer>
+  </main>
+</div>
+
+<script>
+  // scroll progress
+  const bar = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    bar.style.width = pct + '%';
+  });
+
+  // active nav highlighting
+  const links = Array.from(document.querySelectorAll('nav a.item'));
+  const sections = links.map(l => document.querySelector(l.getAttribute('href')));
+  function onScroll(){
+    let idx = 0;
+    const y = window.scrollY + 100;
+    sections.forEach((s,i)=>{ if(s && s.offsetTop <= y) idx = i; });
+    links.forEach(l=>l.classList.remove('active'));
+    if(links[idx]) links[idx].classList.add('active');
+  }
+  window.addEventListener('scroll', onScroll);
+  onScroll();
+
+  // mobile menu toggle
+  const btn = document.getElementById('menuBtn');
+  const sidebar = document.getElementById('sidebar');
+  btn && btn.addEventListener('click', ()=> sidebar.classList.toggle('open'));
+  links.forEach(l=>l.addEventListener('click', ()=> sidebar.classList.remove('open')));
+
+  // search filter
+  const search = document.getElementById('search');
+  search.addEventListener('input', ()=>{
+    const q = search.value.toLowerCase();
+    document.querySelectorAll('nav .group').forEach(g=>{
+      let any = false;
+      g.querySelectorAll('a.item').forEach(a=>{
+        const match = a.textContent.toLowerCase().includes(q);
+        a.style.display = match ? 'flex' : 'none';
+        if(match) any = true;
+      });
+      g.style.display = any ? 'block' : 'none';
+    });
+  });
+</script>
+</body>
+</html>
